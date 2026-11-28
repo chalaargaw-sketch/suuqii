@@ -1,0 +1,2849 @@
+<!DOCTYPE html>
+<html lang="om">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CA SYSTEM</title>
+  <meta name="theme-color" content="#1d4ed8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="CA SYSTEM">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./aca-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./aca-icon-192.png">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      --primary: #1d4ed8;
+      --success: #15803d;
+      --danger: #b91c1c;
+      --warning: #b45309;
+      --info: #0369a1;
+      --card: #ffffff;
+      --text: #0f172a;
+      --border: #cbd5e1;
+    }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #dbeafe 0%, #dcfce7 52%, #fef3c7 100%) fixed;
+      color: var(--text);
+      font-size: 0.92rem;
+      line-height: 1.25;
+      margin: 0;
+      padding: 72px 8px 8px;
+      min-height: 100vh;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    input, textarea, select, [contenteditable="true"] {
+      -webkit-user-select: text;
+      user-select: text;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    /* LOGIN CARD */
+    .login-container {
+      max-width: 440px;
+      margin: 36px auto;
+      background: var(--card);
+      padding: 26px;
+      min-height: 520px;
+      border-radius: 9px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+    .login-container h2 { color: var(--primary); font-size: 1.4rem; margin-top: 0; }
+    .install-app-button {
+      margin: 0 0 12px;
+      padding: 9px 14px;
+      border: 0;
+      border-radius: 6px;
+      background: var(--primary);
+      color: #ffffff;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .install-app-help { margin: 0 0 12px; color: #64748b; font-size: 0.75rem; }
+    .license-footer { margin: 20px auto; padding: 0 15px; color: #64748b; font-size: 0.6rem; text-align: center; }
+    .login-container .license-footer {
+      margin: 3px auto;
+      padding: 0;
+      line-height: 1.25;
+    }
+    #login-shop-code-group label { font-size: 0.95rem; font-weight: 400; }
+    .login-container .form-group { text-align: left; margin-bottom: 6px; }
+    .login-container .form-group label {
+      font-size: 0.88rem;
+      margin-bottom: 4px;
+    }
+    #login-username-label {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .login-container input,
+    .login-container select {
+      height: 38px;
+      min-height: 38px;
+      padding: 7px 9px;
+      font-size: 1rem;
+    }
+    .login-container .password-toggle {
+      height: 38px;
+      min-height: 38px;
+      padding: 7px 10px;
+      font-size: 0.88rem;
+    }
+    .login-container button.btn,
+    .login-container .forgot-password-button {
+      min-height: 38px;
+      font-size: 0.95rem;
+    }
+    .login-container h2 { margin-top: 14px; margin-bottom: 6px; }
+    .login-container .forgot-password-button { padding: 3px 0; }
+    .error-msg {
+      color: var(--danger);
+      background: #fee2e2;
+      padding: 8px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      display: none;
+    }
+    .success-msg {
+      color: var(--success);
+      background: #dcfce7;
+      padding: 8px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      margin-bottom: 15px;
+      display: none;
+    }
+    .info-msg {
+      color: var(--info);
+      background: #e0f2fe;
+      padding: 8px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      margin: 10px 0;
+    }
+    .forgot-password-button {
+      border: 0;
+      padding: 8px 0;
+      color: var(--primary);
+      background: transparent;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      background: #1d4ed8;
+      padding: 8px 12px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    header h2 { margin: 0; color: #ffffff; font-size: 1.8rem; }
+    .header-title { grid-column: 2; display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; }
+    .store-code-display { grid-column: 1; justify-self: start; margin: 0; color: #ffffff; font-size: 0.9rem; font-weight: 600; text-align: left; }
+    .header-actions { grid-column: 3; justify-self: end; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+    .header-contact {
+      align-self: flex-end;
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 8px;
+      color: #000000;
+      background: #ffffff;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      text-align: right;
+    }
+    .header-contact a { color: inherit; text-decoration: none; white-space: nowrap; }
+    .header-contact a:hover { text-decoration: underline; }
+    .header-contact span { white-space: nowrap; }
+    .btn-logout {
+      padding: 8px 14px;
+      background: #475569;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 0.85rem;
+    }
+    .header-buttons { display: flex; gap: 8px; }
+    .btn-refresh {
+      padding: 8px 14px;
+      background: #1d4ed8;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 0.85rem;
+    }
+    .card {
+      background: var(--card);
+      padding: 10px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+      margin-bottom: 8px;
+    }
+    .card h3 {
+      margin-top: 0;
+      margin-bottom: 5px;
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 4px;
+      color: #1e293b;
+      font-size: 1.1rem;
+    }
+    .worker-management > summary {
+      color: #1e293b;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .worker-management[open] > summary {
+      border-bottom: 2px solid #f1f5f9;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+    .quantity-unit-inputs { display: flex; gap: 5px; }
+    .quantity-unit-inputs > * { flex: 1; min-width: 0; }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .form-group label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      margin-bottom: 3px;
+      color: #475569;
+    }
+    input, select {
+      padding: 3px 7px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.82rem;
+      min-height: 26px;
+      height: 26px;
+    }
+    .password-input-group { display: flex; gap: 6px; }
+    .password-input-group input { flex: 1; min-width: 0; }
+    .password-toggle {
+      padding: 3px 7px;
+      height: 26px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    button.btn {
+      padding: 4px 8px;
+      min-height: 28px;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 0.82rem;
+    }
+    .btn-primary { background: var(--primary); width: 100%; }
+    .btn-success { background: var(--success); width: 100%; }
+    .btn-danger { background: var(--danger); padding: 6px 12px; font-size: 0.85rem; }
+    .icon-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 28px;
+      margin: 2px;
+      padding: 6px 9px;
+      border: 1px solid currentColor;
+      background: #ffffff;
+      cursor: pointer;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      line-height: 1;
+    }
+    .icon-action.disable-store { color: var(--warning); }
+    .icon-action.enable-store { color: var(--success); }
+    .icon-action.delete-action { color: var(--danger); }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+    .stat-box {
+      background: var(--card);
+      padding: 8px;
+      border-radius: 8px;
+      border-left: 5px solid var(--primary);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    .stat-box.green { border-left-color: var(--success); }
+    .stat-box.blue { border-left-color: var(--info); }
+    .stat-box.orange { border-left-color: var(--warning); }
+    .stat-box h4 { margin: 0 0 6px 0; font-size: 0.8rem; color: #475569; }
+    .stat-box p { margin: 0; font-size: 1.25rem; font-weight: bold; }
+
+    .table-responsive { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 650px;
+    }
+    th, td {
+      text-align: left;
+      padding: 3px 6px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.78rem;
+      height: 26px;
+      line-height: 1.15;
+    }
+    th { background-color: #f8fafc; font-weight: 700; color: #334155; }
+    .badge {
+      padding: 4px 8px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+    .badge-cash { background: #dcfce7; color: #166534; }
+    .badge-digital { background: #e0f2fe; color: #075985; }
+    .badge-credit { background: #fef3c7; color: #92400e; }
+    .stock-negative { color: var(--danger); font-weight: 600; }
+    .hidden { display: none; }
+    @media (max-width: 700px) {
+      body { padding: 48px 5px 5px; }
+      .login-container { max-width: 400px; margin: 14px auto; padding: 18px; min-height: 480px; }
+      .login-container .form-group { margin-bottom: 3px; }
+      .login-container h2 { margin-top: 10px; margin-bottom: 4px; }
+      header { grid-template-columns: 1fr; padding: 8px; }
+      header h2 { font-size: 1.5rem; }
+      .header-title, .header-actions { grid-column: 1; }
+      .header-title { justify-self: center; }
+      .header-actions { width: 100%; }
+      .header-buttons { flex-wrap: wrap; justify-content: flex-end; }
+      .header-contact { max-width: 100%; flex-wrap: wrap; justify-content: flex-end; }
+      .header-contact span, .header-contact a { white-space: normal; overflow-wrap: anywhere; }
+      .card { padding: 5px; margin-bottom: 5px; }
+      .card h3 { margin-bottom: 3px; padding-bottom: 2px; font-size: 1rem; }
+      .form-grid, .stats-grid { grid-template-columns: minmax(0, 1fr); }
+      .form-group { gap: 1px; }
+      .form-group label { margin-bottom: 1px; }
+      input, select { font-size: 0.82rem; height: 23px; min-height: 23px; padding: 2px 6px; }
+      .password-toggle { height: 23px; min-height: 23px; padding: 2px 6px; }
+      button.btn { min-height: 24px; padding: 3px 7px; }
+      .icon-action { min-height: 24px; height: 24px; padding: 3px 6px; }
+      th, td { height: 23px; padding: 2px 4px; line-height: 1.1; }
+      .table-responsive { -webkit-overflow-scrolling: touch; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ================= FUULA SEENSAA (LOGIN SCREEN) ================= -->
+<div id="login-screen" class="login-container">
+  <h2>CA SYSTEM</h2>
+  <button id="install-app-button" class="install-app-button hidden" type="button">Appii buufadhu (Install)</button>
+  <p class="install-app-help">Android: Browser menu → “Install app” ykn “Add to Home screen”. iPhone: “Share” → “Add to Home Screen”.</p>
+  
+  <div id="login-error" class="error-msg">Jecha icciitii dogoggoraa galchite! Irra deebi'ii yaali.</div>
+
+  <form onsubmit="handleLogin(event)">
+    <div id="login-shop-code-group" class="form-group">
+      <label for="login-shop-code"><strong>Suuqii</strong></label>
+      <input type="text" id="login-shop-code" placeholder="Fkn: 1" minlength="1" maxlength="20" title="Qubee, lakkoofsa, _ ykn - qofa fayyadami." autocomplete="off" onchange="updateLoginFields()" required>
+    </div>
+
+    <div class="form-group">
+      <label id="login-username-label" for="login-username">Username</label>
+      <input type="text" id="login-username" placeholder="Username galchi" minlength="3" maxlength="30" autocomplete="username" required>
+    </div>
+
+    <div class="form-group">
+      <label><strong>Gahee Kee Filadhu</strong></label>
+      <select id="login-role" onchange="setLoginRole()">
+        <option value="worker" selected>Hojjetaa Suuqii</option>
+        <option value="owner">Abbaa Qabeenyaa (Abbaa Suuqii)</option>
+        <option value="admin">Super Admin (Qopheessaa)</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label id="login-password-label" for="login-password"><strong>Jecha Icciitii (Password)</strong></label>
+      <div class="password-input-group">
+        <input type="password" id="login-password" placeholder="Password galchi..." required>
+        <button type="button" class="password-toggle" aria-controls="login-password" aria-pressed="false" onclick="togglePasswordVisibility('login-password', this)">Agarsiisi</button>
+      </div>
+    </div>
+
+    <div id="admin-password-confirm-group" class="form-group hidden">
+      <label for="login-admin-password-confirm">Password Admin irra deebi'ii galchi</label>
+      <div class="password-input-group">
+        <input type="password" id="login-admin-password-confirm" placeholder="Password Admin mirkaneessi">
+        <button type="button" class="password-toggle" aria-controls="login-admin-password-confirm" aria-pressed="false" onclick="togglePasswordVisibility('login-admin-password-confirm', this)">Agarsiisi</button>
+      </div>
+    </div>
+
+    <button type="submit" id="login-submit" class="btn btn-primary">Seeni (Login)</button>
+  </form>
+
+  <button type="button" class="forgot-password-button" onclick="showForgotPassword()">Forgot Password?</button>
+  <div id="forgot-password-message" class="info-msg hidden" role="status"></div>
+  <p class="license-footer">
+    <strong>Qopheessaan: <strong>Engineer Chala Argaw</strong></strong><br>
+    <a href="mailto:chalaargaw@gmail.com">Email: chalaargaw@gmail.com</a>
+    | <a href="tel:0913158112">Bilbila: 0913158112</a>
+  </p>
+  <p class="license-footer"><strong>Hayyama super admin malee itti fayyamuuf yaaluu nama gaafachiisa.</strong></p>
+
+</div>
+
+<datalist id="measurement-units">
+  <option value="Kg"></option>
+  <option value="Liitira"></option>
+  <option value="Lakkoofsa"></option>
+  <option value="Baakkoo"></option>
+  <option value="Kuntaala"></option>
+  <option value="Meetira"></option>
+  <option value="Birciqqoo/Sini"></option>
+</datalist>
+
+<!-- ================= FUULA HOJII (MAIN APP) ================= -->
+<div id="app-container" class="container hidden">
+  <header>
+    <div class="header-title">
+      <h2>CA SYSTEM</h2>
+    </div>
+    <p class="store-code-display">Koodii suuqii: <span id="store-code-title"></span></p>
+    <div class="header-actions">
+      <div class="header-buttons">
+        <button class="btn-logout" onclick="logout()">🚪 Ba'i (Logout)</button>
+        <button class="btn-refresh" type="button" onclick="refreshCurrentView()">🔄 Refresh</button>
+      </div>
+      <div class="header-contact" aria-label="Odeeffannoo qopheessaa">
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= 1. KUTAA HOJJETAA (GALMEESSUU) ================= -->
+  <div id="worker-view" class="hidden">
+    <div class="card">
+      <h3>📝 Waan Gurgurame / Hojjetame Galmeessi</h3>
+      <form onsubmit="addRecord(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Maqaa Hojjetaa</label>
+            <input type="text" id="worker-name" placeholder="Fkn: Caalaa" required>
+          </div>
+          
+          <div class="form-group">
+            <label>Gosa Meeshaa</label>
+            <input type="text" id="item-type" list="shop-items" placeholder="Maqaa meeshaa barreessi ykn barbaadi..." autocomplete="off" required>
+            <datalist id="shop-items">
+              <option value="Buna (Coffee)"></option>
+              <option value="Shaayii (Tea)"></option>
+              <option value="Shukkaara (Sugar)"></option>
+              <option value="Soogidda (Salt)"></option>
+              <option value="Zayita nyaataa (Cooking oil)"></option>
+              <option value="Daakuu qamadii (Wheat flour)"></option>
+              <option value="Daakuu boqqolloo (Maize flour)"></option>
+              <option value="Daakuu teff (Teff flour)"></option>
+              <option value="Qamadii (Wheat)"></option>
+              <option value="Boqqolloo (Maize)"></option>
+              <option value="Teff"></option>
+              <option value="Ruuzii (Rice)"></option>
+              <option value="Baasto (Pasta)"></option>
+              <option value="Makaroonaa (Macaroni)"></option>
+              <option value="Shiroo (Shiro powder)"></option>
+              <option value="Misira (Lentils)"></option>
+              <option value="Atara (Peas)"></option>
+              <option value="Baaqela (Fava beans)"></option>
+              <option value="Nuuqu (Chickpeas)"></option>
+              <option value="Baaqela diimaa (Red beans)"></option>
+              <option value="Baaqela adii (White beans)"></option>
+              <option value="Boqqolloo daakame (Maize meal)"></option>
+              <option value="Saliixaa (Sorghum)"></option>
+              <option value="Garbu (Barley)"></option>
+              <option value="Oats"></option>
+              <option value="Peanuts (Baaqela)"></option>
+              <option value="Simbiraa (Sesame)"></option>
+              <option value="Dhadhaa (Butter)"></option>
+              <option value="Nuutii (Honey)"></option>
+              <option value="Jam (Fruit spread)"></option>
+              <option value="Buddeena (Bread)"></option>
+              <option value="Injera"></option>
+              <option value="Biskuutii (Biscuits)"></option>
+              <option value="Kekii (Cake)"></option>
+              <option value="Chipsii (Chips)"></option>
+              <option value="Popcorn"></option>
+              <option value="Lollipop (Candy)"></option>
+              <option value="Shukulaataa (Chocolate)"></option>
+              <option value="Gumii (Chewing gum)"></option>
+              <option value="Aannan (Milk)"></option>
+              <option value="Aannan budaa (Powdered milk)"></option>
+              <option value="Itittuu"></option>
+              <option value="Chizi (Cheese)"></option>
+              <option value="killee (Eggs)"></option>
+              <option value="Foon loonii (Beef)"></option>
+              <option value="Foon hoolaa (Lamb)"></option>
+              <option value="Foon lukkuu (Chicken)"></option>
+              <option value="Qurxummii (Fish)"></option>
+              <option value="Qullubbii (Onion)"></option>
+              <option value="Qullubbii adii (Garlic)"></option>
+              <option value="Timaatima (Tomato)"></option>
+              <option value="Dinichaa (Potato)"></option>
+              <option value="Kaabaajii (Cabbage)"></option>
+              <option value="Kaarotii (Carrot)"></option>
+              <option value="Barbaree (Hot pepper)"></option>
+              <option value="Jinjibila (Ginger)"></option>
+              <option value="Baanaana (Banana)"></option>
+              <option value="Burtukaana (Orange)"></option>
+              <option value="Loomii (Lemon)"></option>
+              <option value="Maangoo (Mango)"></option>
+              <option value="Avokaadoo (Avocado)"></option>
+              <option value="Appilii (Apple)"></option>
+              <option value="Paappaayaa (Papaya)"></option>
+              <option value="Bishaan dhugaatii (Drinking water)"></option>
+              <option value="Dhugaatii lallaafaa (Soft drink)"></option>
+              <option value="Juusii (Juice)"></option>
+              <option value="Dhugaatii malt (Malt drink)"></option>
+              <option value="Berbere (Chili spice)"></option>
+              <option value="Mitmita (Hot spice)"></option>
+              <option value="Turmeric"></option>
+              <option value="Qullubbii budaa (Garlic powder)"></option>
+              <option value="Black pepper"></option>
+              <option value="Paprika"></option>
+              <option value="Kuminii (Cumin)"></option>
+              <option value="Koriyandarii (Coriander)"></option>
+              <option value="Cinnamon"></option>
+              <option value="Kardamomii (Cardamom)"></option>
+              <option value="Kube (Cloves)"></option>
+              <option value="Kubbaa soogiddaa (Stock cube)"></option>
+              <option value="Paastaa timaatimaa (Tomato paste)"></option>
+              <option value="Ketchup"></option>
+              <option value="Mayonnaise"></option>
+              <option value="Saamunaa qaamaa (Body soap)"></option>
+              <option value="Saamunaa uffataa (Laundry soap)"></option>
+              <option value="Budaa dhiqannaa uffataa (Detergent powder)"></option>
+              <option value="Dhangala'aa dhiqannaa uffataa (Liquid detergent)"></option>
+              <option value="Dhangala'aa dhiqannaa meeshaa (Dish soap)"></option>
+              <option value="Bleach"></option>
+              <option value="softii (Toilet paper)"></option>
+              <option value="Tissue"></option>
+              <option value="Paadii qulqullinaa (Sanitary pads)"></option>
+              <option value="Paampers daa'immanii (Diapers)"></option>
+              <option value="Wipes daa'immanii (Baby wipes)"></option>
+              <option value="Daawwitii ilkaanii (Toothpaste)"></option>
+              <option value="Burushii ilkaanii (Toothbrush)"></option>
+              <option value="Shampooo (Shampoo)"></option>
+              <option value="Kondishinara (Conditioner)"></option>
+              <option value="Loshinii qaamaa (Body lotion)"></option>
+              <option value="Deodorant"></option>
+              <option value="Baatirii (Batteries)"></option>
+              <option value="Fiixee (Matches)"></option>
+              <option value="Shamaa (Candles)"></option>
+              <option value="Qalamaa (Pen)"></option>
+              <option value="Kitaaba barreeffamaa (Notebook)"></option>
+              <option value="Qalamaa irsaasii (Pencil)"></option>
+              <option value="Haquu (Eraser)"></option>
+              <option value="Borsaa pilaastikaa (Plastic bag)"></option>
+              <option value="Waraqaa alumiiniyeemii (Aluminum foil)"></option>
+            </datalist>
+          </div>
+
+          <div class="form-group">
+            <label>Safartuu / Baay'ina</label>
+            <div class="quantity-unit-inputs">
+              <input type="number" id="item-qty" placeholder="Baay'ina" step="0.01" required>
+              <input type="text" id="item-unit" list="measurement-units" placeholder="Unit galchi" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Qarshii Waliigalaa (ETB)</label>
+            <input type="number" id="item-price" placeholder="Fkn: 250" step="0.01" required>
+          </div>
+
+          <div class="form-group">
+            <label>Haala Kaffaltii</label>
+            <select id="payment-status" onchange="toggleCreditFields()">
+              <option value="Cash">Kaffalameera (Cash)</option>
+              <option value="Telebirr">Telebirr (Kaffalame)</option>
+              <option value="Bank">Baankii (Bank Transfer)</option>
+              <option value="Liqii">Liqii (Credit)</option>
+            </select>
+          </div>
+        </div>
+        <div id="credit-details" class="form-grid hidden">
+          <div class="form-group">
+            <label for="borrower-name">Maqaa nama liqii fudhate</label>
+            <input type="text" id="borrower-name" placeholder="Maqaa guutuu galchi">
+          </div>
+          <div class="form-group">
+            <label for="borrower-phone">Lakkoofsa bilbilaa nama liqii fudhate</label>
+            <input type="tel" id="borrower-phone" placeholder="Lakkoofsa bilbilaa galchi">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-success">+ Galmeessi fi Abbaa Suuqiitti Dhiyeessi</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>📋 Waan Har'a Galmeessite</h3>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Guyyaa</th>
+              <th>Gosa Meeshaa</th>
+              <th>Safartuu</th>
+              <th>Qarshii</th>
+              <th>Haala Kaffaltii</th>
+              <th>Maqaa nama liqii fudhate</th>
+              <th>Bilbila nama liqii fudhate</th>
+              <th>Haala kaffaltii liqii</th>
+            </tr>
+          </thead>
+          <tbody id="worker-recent-table"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 2. KUTAA ABBAA SUUQII (ILAALUU) ================= -->
+  <div id="owner-view" class="hidden">
+    <div class="card">
+      <h3>📦 Meeshaa Bitame Galmeessi</h3>
+      <p>Meeshaa bitame galmeessi. Gurgurtaan duraanii fi haaraan irraa hir'ifama; yoo gurgurtaan baay'ina bitame caale, hafe negatiivii ta'uu danda'a. Maqaa fi safartuu wal fakkaatu qofa walitti ida'ama.</p>
+      <div id="inventory-purchase-message" class="error-msg" role="alert"></div>
+      <form onsubmit="addInventoryPurchase(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="inventory-item-type">Gosa meeshaa</label>
+            <input type="text" id="inventory-item-type" list="shop-items" placeholder="Maqaa meeshaa barreessi ykn barbaadi..." required>
+          </div>
+          <div class="form-group">
+            <label for="inventory-item-quantity">Baay'ina bitame</label>
+            <input type="number" id="inventory-item-quantity" min="0.01" step="0.01" placeholder="Baay'ina" required>
+          </div>
+          <div class="form-group">
+            <label for="inventory-item-unit">Safartuu / Unit</label>
+            <input type="text" id="inventory-item-unit" list="measurement-units" placeholder="Unit galchi" required>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-success">Meeshaa Bitame Galmeessi</button>
+      </form>
+
+      <h3>📊 Stock Hafe</h3>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Meeshaa</th>
+              <th>Safartuu</th>
+              <th>Waliigala bitame</th>
+              <th>Waliigala gurgurame</th>
+              <th>Hafe</th>
+            </tr>
+          </thead>
+          <tbody id="inventory-stock-table"></tbody>
+        </table>
+      </div>
+
+      <h3>🧾 Galmee Meeshaa Bitame</h3>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr><th>Guyyaa</th><th>Meeshaa</th><th>Baay'ina</th><th>Safartuu</th></tr>
+          </thead>
+          <tbody id="inventory-purchases-table"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <details class="card worker-management" open>
+      <summary>👥 Hojjettoota Bulchi</summary>
+      <div>
+        <h3>➕ Hojjetaa Haaraa Galmeessi</h3>
+        <p>Maqaa, username fi password hojjetaa haaraaf uumi. Hojjetaan koodii suuqii kanaan seena.</p>
+        <div id="owner-worker-create-message" class="error-msg" role="alert"></div>
+        <form onsubmit="createOwnerWorkerAccount(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="owner-new-worker-name">Maqaa guutuu</label>
+              <input type="text" id="owner-new-worker-name" placeholder="Maqaa hojjetaa" required>
+            </div>
+            <div class="form-group">
+              <label for="owner-new-worker-username">Username</label>
+              <input type="text" id="owner-new-worker-username" minlength="3" maxlength="30" autocomplete="off" required>
+            </div>
+            <div class="form-group">
+              <label for="owner-new-worker-password">Password (qubee/lakkoofsa 8 ol)</label>
+              <div class="password-input-group">
+                <input type="password" id="owner-new-worker-password" minlength="8" autocomplete="new-password" required>
+                <button type="button" class="password-toggle" aria-controls="owner-new-worker-password" aria-pressed="false" onclick="togglePasswordVisibility('owner-new-worker-password', this)">Agarsiisi</button>
+              </div>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-success">Hojjetaa Galmeessi</button>
+        </form>
+        <div id="owner-blocked-workers" style="margin-top:10px;"></div>
+      </div>
+    </details>
+
+    <div class="stats-grid">
+      <div class="stat-box green">
+        <h4>Qarshii Harka Jiru (Cash)</h4>
+        <p id="total-cash">0.00 ETB</p>
+      </div>
+      <div class="stat-box blue">
+        <h4>Telebirr fi Baankii</h4>
+        <p id="total-digital">0.00 ETB</p>
+      </div>
+      <div class="stat-box orange">
+        <h4>Qarshii Liqii Waliigalaa</h4>
+        <p id="total-credit">0.00 ETB</p>
+      </div>
+      <div class="stat-box">
+        <h4>Gurgurtaa Waliigalaa</h4>
+        <p id="total-all">0.00 ETB</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+        <h3 style="margin:0; border:none;">📊 Galmee Hojii Hojjettootaan Dhiyaate Hunda</h3>
+        <button class="btn btn-danger" onclick="clearAll()">Galmee Hunda Haqi (Reset)</button>
+      </div>
+      
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Guyyaa</th>
+              <th>Hojjetaa</th>
+              <th>Gosa Meeshaa</th>
+              <th>Safartuu</th>
+              <th>Qarshii</th>
+              <th>Haala Kaffaltii</th>
+              <th>Maqaa nama liqii fudhate</th>
+              <th>Bilbila nama liqii fudhate</th>
+              <th>Haala kaffaltii liqii</th>
+              <th>Gocha</th>
+            </tr>
+          </thead>
+          <tbody id="owner-full-table"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="admin-view" class="hidden">
+
+    <div class="card" id="sync-management-card">
+      <h3>🔗 Sync Link / Backup</h3>
+      <p>Liinkii kun Super Admin, koodii suuqii, accountwwan fi galmee hunda bilbiloota biroof dabarsuuf fayyada.</p>
+      <div id="sync-link-message" class="success-msg" role="status"></div>
+      <div class="header-buttons">
+        <button type="button" class="btn btn-primary" onclick="copySharedSetupLink()">Liinkii Sync Link Copy Godhi</button>
+      </div>
+    </div>
+
+    <div class="card" id="password-block-management-card">
+      <h3>🔔 Password Block</h3>
+      <div class="form-group" style="margin-bottom:8px;">
+        <label for="password-block-option"><strong>Option</strong></label>
+        <select id="password-block-option" onchange="switchPasswordBlockOption(this.value)">
+          <option value="blocked">Password Block</option>
+          <option value="reset">Password Account Reset</option>
+        </select>
+      </div>
+      <div id="password-block-section">
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr><th>Guyyaa</th><th>Gahee</th><th>Username</th><th>Suuqii</th><th>Sababa</th></tr>
+          </thead>
+          <tbody id="unauthorized-attempt-table"></tbody>
+        </table>
+      </div>
+      </div>
+      <div id="password-reset-section" class="hidden">
+      <h3 style="margin-top:12px;">🔑 Password Account Reset Godhi</h3>
+      <p>Nama password isaa irraanfateef password yeroo gabaabaa haaraa kaa'i; nama sanaaf icciitiidhaan kenni.</p>
+      <div id="admin-reset-message" class="error-msg" role="alert"></div>
+      <form onsubmit="resetStoreAccountPassword(event)">
+        <div class="form-group">
+          <label for="reset-account">Account filadhu</label>
+          <select id="reset-account" required></select>
+        </div>
+        <div class="form-group">
+          <label for="reset-new-password">Password haaraa (qubee/lakkoofsa 8 ol)</label>
+          <div class="password-input-group">
+            <input type="password" id="reset-new-password" minlength="8" autocomplete="new-password" required>
+            <button type="button" class="password-toggle" aria-controls="reset-new-password" aria-pressed="false" onclick="togglePasswordVisibility('reset-new-password', this)">Agarsiisi</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="reset-confirm-password">Password irra deebi'ii galchi</label>
+          <div class="password-input-group">
+            <input type="password" id="reset-confirm-password" minlength="8" autocomplete="new-password" required>
+            <button type="button" class="password-toggle" aria-controls="reset-confirm-password" aria-pressed="false" onclick="togglePasswordVisibility('reset-confirm-password', this)">Agarsiisi</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-success">Password Haaraa Kaa'i</button>
+      </form>
+      </div>
+    </div>
+
+    <div class="card" id="user-account-card">
+      <h3>👥 User Account</h3>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Maqaa</th>
+              <th>Username</th>
+              <th>Gahee</th>
+              <th>Koodii Suuqii</th>
+              <th>Haalata</th>
+              <th>Gocha</th>
+            </tr>
+          </thead>
+          <tbody id="registered-store-accounts"></tbody>
+        </table>
+      </div>
+      <div id="account-pagination" class="header-buttons" style="justify-content:center; margin-top:8px;"></div>
+      <div id="account-delete-message" class="error-msg" role="alert"></div>
+    </div>
+
+    <div class="card" id="accounts-management-card">
+      <h3>🛡️ System Admin</h3>
+      <div class="form-group" style="margin-bottom:8px;">
+        <label for="account-management-option"><strong>Option</strong></label>
+        <select id="account-management-option" onchange="switchAccountAdminOption(this.value)">
+          <option value="codes">📋 Koodii Suuqii fi Baay’ina</option>
+          <option value="sync">🔗 Sync Link / Backup</option>
+          <option value="password-block">🔔 Password Block</option>
+          <option value="user-account">👥 User Account</option>
+          <option value="store">🏷️ Suuqii Haaraa Galmeessi</option>
+          <option value="create">👤 Create User Account</option>
+          <option value="blocked">🚫 Account Block ta'an</option>
+          <option value="password">🔐 Super Admin Password Jijjiiri</option>
+        </select>
+      </div>
+      <div id="account-codes-section" class="hidden">
+        <h3>📋 Koodii Suuqii fi Baay’ina</h3>
+        <p id="registered-store-count"><strong>Koodii Suuqii fi Baay’ina:</strong> 0</p>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr><th>Koodii Suuqii</th><th>Magaalaa</th><th>Haala</th><th>Online</th><th>Gocha</th></tr>
+            </thead>
+            <tbody id="registered-store-codes"></tbody>
+          </table>
+        </div>
+      </div>
+      <div id="account-store-section">
+        <p>Abbaan suuqii fi hojjetaan koodii ati galmeessite qofa fayyadamuu danda'u.</p>
+        <div id="admin-message" class="error-msg" role="alert"></div>
+        <form onsubmit="registerStoreCode(event)">
+          <div class="form-group">
+            <label for="admin-store-code">Koodii suuqii haaraa</label>
+            <input type="text" id="admin-store-code" placeholder="Fkn: 1, 2, 3" minlength="1" maxlength="20" title="Qubee, lakkoofsa, _ ykn - qofa fayyadami." required>
+          </div>
+          <div class="form-group">
+            <label for="admin-store-location">Magaalaa suuqiin itti argamu</label>
+            <input type="text" id="admin-store-location" placeholder="Fkn: Finfinnee, Adaama, Jimmaa" maxlength="60" autocomplete="address-level2" required>
+          </div>
+          <button type="submit" class="btn btn-success">+ Koodii Galmeessi</button>
+        </form>
+      </div>
+      <div id="account-create-section" class="hidden">
+        <p>Username fi password addaa nama hundaaf uumi; suuqii itti ramadi.</p>
+        <div id="account-message" class="error-msg" role="alert"></div>
+        <form onsubmit="createStoreAccount(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="account-full-name">Maqaa guutuu</label>
+            <input type="text" id="account-full-name" placeholder="Maqaa namaa" required>
+          </div>
+          <div class="form-group">
+            <label for="account-username">Username</label>
+            <input type="text" id="account-username" placeholder="Username adda ta'e" minlength="3" maxlength="30" autocomplete="off" required>
+          </div>
+          <div class="form-group">
+            <label for="account-password">Password (qubee/lakkoofsa 8 ol)</label>
+            <div class="password-input-group">
+              <input type="password" id="account-password" minlength="8" autocomplete="new-password" required>
+              <button type="button" class="password-toggle" aria-controls="account-password" aria-pressed="false" onclick="togglePasswordVisibility('account-password', this)">Agarsiisi</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="account-store-code">Koodii Suuqii</label>
+            <select id="account-store-code" required></select>
+          </div>
+          <div class="form-group">
+            <label for="account-role">Gahee</label>
+            <select id="account-role" required>
+              <option value="worker">Hojjetaa Suuqii</option>
+              <option value="owner">Abbaa Qabeenyaa</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-success">Create User Account</button>
+        </form>
+      </div>
+      <div id="account-blocked-section" class="hidden">
+        <div id="blocked-account-list"></div>
+      </div>
+      <div id="account-password-section" class="hidden">
+        <p><strong>Super Admin account password jijjiiri.</strong></p>
+        <div id="admin-password-change-message" class="error-msg" role="alert"></div>
+        <form onsubmit="changeSuperAdminPasswordFromOption(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="admin-option-current-password">Password amma jiru</label>
+              <div class="password-input-group">
+                <input type="password" id="admin-option-current-password" autocomplete="current-password" required>
+                <button type="button" class="password-toggle" aria-controls="admin-option-current-password" aria-pressed="false" onclick="togglePasswordVisibility('admin-option-current-password', this)">Agarsiisi</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="admin-option-new-password">Password haaraa</label>
+              <div class="password-input-group">
+                <input type="password" id="admin-option-new-password" minlength="8" autocomplete="new-password" required>
+                <button type="button" class="password-toggle" aria-controls="admin-option-new-password" aria-pressed="false" onclick="togglePasswordVisibility('admin-option-new-password', this)">Agarsiisi</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="admin-option-confirm-password">Password haaraa mirkaneessi</label>
+              <div class="password-input-group">
+                <input type="password" id="admin-option-confirm-password" minlength="8" autocomplete="new-password" required>
+                <button type="button" class="password-toggle" aria-controls="admin-option-confirm-password" aria-pressed="false" onclick="togglePasswordVisibility('admin-option-confirm-password', this)">Agarsiisi</button>
+              </div>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-success">Password Jijjiiri</button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="password-settings" class="card hidden">
+    <h3>🔐 Password Jijjiiri</h3>
+    <div id="password-change-message" class="error-msg" role="alert"></div>
+    <form onsubmit="changePassword(event)">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="current-password">Password amma jiru</label>
+          <div class="password-input-group">
+            <input type="password" id="current-password" autocomplete="current-password" required>
+            <button type="button" class="password-toggle" aria-controls="current-password" aria-pressed="false" onclick="togglePasswordVisibility('current-password', this)">Agarsiisi</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="new-password">Password haaraa (qubee/lakkoofsa 8 ol)</label>
+          <div class="password-input-group">
+            <input type="password" id="new-password" minlength="8" autocomplete="new-password" required>
+            <button type="button" class="password-toggle" aria-controls="new-password" aria-pressed="false" onclick="togglePasswordVisibility('new-password', this)">Agarsiisi</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="confirm-password">Password haaraa irra deebi'ii galchi</label>
+          <div class="password-input-group">
+            <input type="password" id="confirm-password" minlength="8" autocomplete="new-password" required>
+            <button type="button" class="password-toggle" aria-controls="confirm-password" aria-pressed="false" onclick="togglePasswordVisibility('confirm-password', this)">Agarsiisi</button>
+          </div>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-success">Password Jijjiiri</button>
+    </form>
+  </div>
+</div>
+
+
+<script>
+  const LEGACY_RECORDS_KEY = "suuqiiGalmee";
+  const STORE_RECORDS_KEY_PREFIX = "suuqiiGalmee:";
+  const STORE_INVENTORY_KEY_PREFIX = "suuqiiInventory:";
+  const LEGACY_MIGRATION_KEY = "suuqiiGalmeeMigrationDone";
+  const STORE_CODES_KEY = "suuqiiStoreCodes";
+  const STORE_STATUS_KEY = "suuqiiStoreStatus";
+  const STORE_LOCATIONS_KEY = "suuqiiStoreLocations";
+  const PRESENCE_KEY = "suuqiiPresence";
+  const UNAUTHORIZED_ATTEMPTS_KEY = "suuqiiUnauthorizedAttempts";
+  const FAILED_LOGIN_ATTEMPTS_KEY = "suuqiiFailedLoginAttempts";
+  const BLOCKED_ACCOUNTS_KEY = "suuqiiBlockedAccounts";
+  const SUPER_ADMIN_EMAIL = "chalaargaw@gmail.com";
+  const SUPER_ADMIN_EMAIL = "chalaargaw@gmail.com";
+  const SUPER_ADMIN_WHATSAPP = "0913158112";
+  const ADMIN_PASSWORD_HASH_KEY = "suuqiiAdminPasswordHash";
+  const ADMIN_USERNAME_KEY = "suuqiiAdminUsername";
+  const STORE_ACCOUNTS_KEY = "suuqiiStoreAccounts";
+  const ETHIOPIA_DATE_FORMAT = new Intl.DateTimeFormat("en-ET-u-ca-ethiopic-nu-latn", {
+    timeZone: "Africa/Addis_Ababa",
+    calendar: "ethiopic",
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric"
+  });
+  let records = [];
+  let currentRole = null;
+  let currentUsername = "";
+  let currentStoreCode = "";
+  let currentRecordsKey = "";
+  let currentInventoryKey = "";
+  let currentAccountName = "";
+  let storeCodes = [];
+  let storeAccounts = [];
+  const ACCOUNT_PAGE_SIZE = 10;
+  let accountCurrentPage = 1;
+  let loginRoleOverride = "";
+
+  function formatEthiopiaDate(date) {
+    const parts = ETHIOPIA_DATE_FORMAT.formatToParts(date);
+    const day = parts.find(part => part.type === "day").value;
+    const month = parts.find(part => part.type === "month").value;
+    const year = parts.find(part => part.type === "year").value;
+    return `${day}/${month}/${year}`;
+  }
+
+  function togglePasswordVisibility(inputId, button) {
+    const input = document.getElementById(inputId);
+    const showPassword = input.type === "password";
+    input.type = showPassword ? "text" : "password";
+    button.textContent = showPassword ? "Dhoksii" : "Agarsiisi";
+    button.setAttribute("aria-label", showPassword ? "Password dhoksii" : "Password agarsiisi");
+    button.setAttribute("aria-pressed", String(showPassword));
+  }
+
+  function hidePassword(inputId) {
+    document.getElementById(inputId).type = "password";
+    const button = document.querySelector(`.password-toggle[aria-controls="${inputId}"]`);
+    button.textContent = "Agarsiisi";
+    button.setAttribute("aria-label", "Password agarsiisi");
+    button.setAttribute("aria-pressed", "false");
+  }
+
+  function switchPasswordBlockOption(option) {
+    const blockedSection = document.getElementById("password-block-section");
+    const resetSection = document.getElementById("password-reset-section");
+    if (!blockedSection || !resetSection) return;
+    blockedSection.classList.toggle("hidden", option !== "blocked");
+    resetSection.classList.toggle("hidden", option !== "reset");
+  }
+
+  function switchAccountAdminOption(option) {
+    const content = document.getElementById("admin-system-option-content");
+    if (!content) return;
+    content.classList.remove("hidden");
+    [
+      "account-codes-section",
+      "sync-management-card",
+      "password-block-management-card",
+      "user-account-card",
+      "account-store-section",
+      "account-create-section",
+      "account-blocked-section",
+      "account-password-section"
+    ].forEach(id => document.getElementById(id)?.classList.add("hidden"));
+
+    const targetIds = {
+      codes: "account-codes-section",
+      sync: "sync-management-card",
+      "password-block": "password-block-management-card",
+      "user-account": "user-account-card",
+      store: "account-store-section",
+      create: "account-create-section",
+      blocked: "account-blocked-section",
+      password: "account-password-section"
+    };
+    const target = document.getElementById(targetIds[option]);
+    if (target) target.classList.remove("hidden");
+    if (option === "blocked") renderBlockedAccountList();
+  }
+
+  function initializeUnifiedAdminSystem() {
+    let content = document.getElementById("admin-system-option-content");
+    const accountsCard = document.getElementById("accounts-management-card");
+    if (!accountsCard) return;
+    if (!content) {
+      content = document.createElement("div");
+      content.id = "admin-system-option-content";
+      const dropdown = document.getElementById("account-management-option");
+      if (dropdown) dropdown.parentElement.insertAdjacentElement("afterend", content);
+      else accountsCard.appendChild(content);
+    }
+
+    [
+      "account-codes-section",
+      "store-management-card",
+      "sync-management-card",
+      "password-block-management-card",
+      "user-account-card",
+      "account-store-section",
+      "account-create-section",
+      "account-blocked-section",
+      "account-password-section"
+    ].forEach(id => {
+      const element = document.getElementById(id);
+      if (element) content.appendChild(element);
+    });
+
+    switchAccountAdminOption("codes");
+  }
+
+  function switchAccountManagementOption(option) {
+    const codesSection = document.getElementById("account-codes-section");
+    const storeSection = document.getElementById("account-store-section");
+    const createSection = document.getElementById("account-create-section");
+    const blockedSection = document.getElementById("account-blocked-section");
+    const passwordSection = document.getElementById("account-password-section");
+    if (!codesSection || !storeSection || !createSection || !blockedSection || !passwordSection) return;
+    document.getElementById("user-account-card")?.classList.remove("hidden");
+    document.getElementById("accounts-management-card")?.classList.remove("hidden");
+    codesSection.classList.toggle("hidden", option !== "codes");
+    storeSection.classList.toggle("hidden", option !== "store");
+    createSection.classList.toggle("hidden", option !== "create");
+    blockedSection.classList.toggle("hidden", option !== "blocked");
+    passwordSection.classList.toggle("hidden", option !== "password");
+    if (option === "blocked") renderBlockedAccountList();
+
+    externalCards.forEach(([value, id]) => {
+      if (option === value) {
+        const card = document.getElementById(id);
+        if (card) card.classList.remove("hidden");
+      }
+    });
+
+  }
+
+  function setLoginRole() {
+    loginRoleOverride = "";
+    updateLoginFields();
+  }
+
+  function updateLoginFields() {
+    const roleSelect = document.getElementById("login-role");
+    const role = loginRoleOverride || roleSelect.value;
+    const isAdmin = role === "admin";
+    const shopCodeGroup = document.getElementById("login-shop-code-group");
+    const shopCodeInput = document.getElementById("login-shop-code");
+    const passwordLabel = document.getElementById("login-password-label");
+    const confirmGroup = document.getElementById("admin-password-confirm-group");
+    const confirmInput = document.getElementById("login-admin-password-confirm");
+    const needsAdminSetup = isAdmin &&
+      (localStorage.getItem(ADMIN_PASSWORD_HASH_KEY) === null ||
+       localStorage.getItem(ADMIN_USERNAME_KEY) === null);
+
+    shopCodeGroup.classList.toggle("hidden", isAdmin);
+    shopCodeInput.required = !isAdmin;
+    confirmGroup.classList.toggle("hidden", !needsAdminSetup);
+    confirmInput.required = needsAdminSetup;
+    passwordLabel.textContent = needsAdminSetup
+      ? "Admin password uumi (qubee/lakkoofsa 8 ol)"
+      : isAdmin ? "Admin password" : "Jecha Icciitii (Password)";
+    document.getElementById("login-username-label").textContent =
+      isAdmin ? "Super Admin username" : "Username";
+    document.getElementById("login-submit").textContent =
+      needsAdminSetup ? "Create Super Admin Account" : "Seeni (Login)";
+    const forgotMessage = document.getElementById("forgot-password-message");
+    if (!forgotMessage.classList.contains("hidden")) {
+      showForgotPassword();
+    }
+  }
+
+  function showForgotPassword() {
+    const role = loginRoleOverride || document.getElementById("login-role").value;
+    const message = document.getElementById("forgot-password-message");
+    message.textContent = role === "admin"
+      ? "Super Admin password irraanfatameef email reset hin jiru. Browser storage keessatti password Admin reset gochuuf nama IT gaafadhu; daataa galmee suuqii hin haqin."
+      : "Super Admin qunnamii; account kee irratti password yeroo gabaabaa haaraa siif kaa'a. Sana booda Password Jijjiiri fayyadami.";
+    message.classList.remove("hidden");
+  }
+
+  async function hashPassword(password) {
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(password));
+    return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+  }
+
+  function recordUnauthorizedAttempt(reason, role, username, storeCode) {
+    const attempts = JSON.parse(localStorage.getItem(UNAUTHORIZED_ATTEMPTS_KEY) || "[]");
+    attempts.unshift({
+      id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+      reason,
+      role,
+      username,
+      storeCode,
+      timestamp: new Date().toISOString()
+    });
+    localStorage.setItem(UNAUTHORIZED_ATTEMPTS_KEY, JSON.stringify(attempts.slice(0, 100)));
+
+    if ("Notification" in window && Notification.permission === "granted") {
+      new Notification("Yaalii seensaa hin hayyamamne", {
+        body: `${username || "Username hin beekamne"} - ${reason}`
+      });
+    }
+  }
+
+  function renderUnauthorizedAttempts() {
+    const table = document.getElementById("unauthorized-attempt-table");
+    if (!table) return;
+    table.replaceChildren();
+    const attempts = JSON.parse(localStorage.getItem(UNAUTHORIZED_ATTEMPTS_KEY) || "[]");
+    const blockedAttempts = attempts.filter(attempt =>
+      isAccountBlocked(attempt.role || "", attempt.username || "", attempt.storeCode || "")
+    );
+    if (!blockedAttempts.length) {
+      const row = document.createElement("tr");
+      const cell = addCell(row, "Account block ta'e hin jiru.");
+      cell.colSpan = 5;
+      table.appendChild(row);
+      return;
+    }
+    const seen = new Set();
+    blockedAttempts.forEach(attempt => {
+      const key = `${attempt.role}:${attempt.storeCode}:${attempt.username}`;
+      if (seen.has(key)) return;
+      seen.add(key);
+      const row = document.createElement("tr");
+      addCell(row, attempt.timestamp ? new Date(attempt.timestamp).toLocaleString() : "-");
+      addCell(row, attempt.role || "-");
+      addCell(row, attempt.username || "-");
+      addCell(row, attempt.storeCode || "-");
+      addCell(row, attempt.reason || "-");
+      table.appendChild(row);
+    });
+  }
+
+  function getFailedLoginAttempts(role, username, storeCode) {
+    try {
+      const attempts = JSON.parse(localStorage.getItem(FAILED_LOGIN_ATTEMPTS_KEY) || "{}");
+      return Number(attempts[`${role}:${storeCode}:${username}`] || 0);
+    } catch (error) {
+      return 0;
+    }
+  }
+
+  function incrementFailedLoginAttempt(role, username, storeCode) {
+    let attempts = {};
+    try {
+      attempts = JSON.parse(localStorage.getItem(FAILED_LOGIN_ATTEMPTS_KEY) || "{}");
+      if (!attempts || typeof attempts !== "object" || Array.isArray(attempts)) attempts = {};
+    } catch (error) {
+      attempts = {};
+    }
+    const key = `${role}:${storeCode}:${username}`;
+    const count = Number(attempts[key] || 0) + 1;
+    attempts[key] = count;
+    localStorage.setItem(FAILED_LOGIN_ATTEMPTS_KEY, JSON.stringify(attempts));
+    return count;
+  }
+
+  function clearFailedLoginAttempts(role, username, storeCode) {
+    try {
+      const attempts = JSON.parse(localStorage.getItem(FAILED_LOGIN_ATTEMPTS_KEY) || "{}");
+      delete attempts[`${role}:${storeCode}:${username}`];
+      localStorage.setItem(FAILED_LOGIN_ATTEMPTS_KEY, JSON.stringify(attempts));
+    } catch (error) {}
+  }
+
+  function loadBlockedAccounts() {
+    try {
+      const blocked = JSON.parse(localStorage.getItem(BLOCKED_ACCOUNTS_KEY) || "{}");
+      return blocked && typeof blocked === "object" && !Array.isArray(blocked) ? blocked : {};
+    } catch (error) {
+      return {};
+    }
+  }
+
+  function blockAccount(role, username, storeCode) {
+    const blocked = loadBlockedAccounts();
+    blocked[`${role}:${storeCode}:${username}`] = true;
+    localStorage.setItem(BLOCKED_ACCOUNTS_KEY, JSON.stringify(blocked));
+  }
+
+  function unblockAccount(role, username, storeCode) {
+    const blocked = loadBlockedAccounts();
+    delete blocked[`${role}:${storeCode}:${username}`];
+    localStorage.setItem(BLOCKED_ACCOUNTS_KEY, JSON.stringify(blocked));
+  }
+
+  function isAccountBlocked(role, username, storeCode) {
+    return loadBlockedAccounts()[`${role}:${storeCode}:${username}`] === true;
+  }
+
+  function openFailedLoginEmail(role, username, storeCode) {
+    if (role === "worker") {
+      if ("Notification" in window && Notification.permission === "granted") {
+        new Notification("Hojjetaa block ta'e", {
+          body: `${username} suuqii ${storeCode} keessatti yaalii 3 dalagee block ta'e.`
+        });
+      }
+      return;
+    }
+    const subject = encodeURIComponent(`ACA SYSTEM - 3 password yaalii: ${role}`);
+    const body = encodeURIComponent(
+      `Super Admin,\n\nAccount ${username || "-"} (${role}) suuqii ${storeCode || "-"} irratti password dogoggoraa si'a 3 yaale.\nIccitii reset/yeroo seenuu qabu sirreessuu barbaacha jira.\n\nACA SYSTEM`
+    );
+    window.location.href = `mailto:${SUPER_ADMIN_EMAIL}?subject=${subject}&body=${body}`;
+  }
+
+  function handleFailedLoginAttempt(role, username, storeCode) {
+    const count = incrementFailedLoginAttempt(role, username, storeCode);
+    recordUnauthorizedAttempt(`Password yaalii ${count}/3`, role, username, storeCode);
+    if (count >= 3) {
+      blockAccount(role, username, storeCode);
+      openFailedLoginEmail(role, username, storeCode);
+    }
+    return count;
+  }
+
+  function loadRegisteredStoreCodes() {
+    return JSON.parse(localStorage.getItem(STORE_CODES_KEY) || "[]");
+  }
+
+  function loadStoreStatuses() {
+    try {
+      const statuses = JSON.parse(localStorage.getItem(STORE_STATUS_KEY) || "{}");
+      return statuses && typeof statuses === "object" && !Array.isArray(statuses) ? statuses : {};
+    } catch (error) {
+      return {};
+    }
+  }
+
+  function isStoreActive(storeCode) {
+    const status = loadStoreStatuses()[storeCode];
+    return status !== "disabled";
+  }
+
+  function loadStoreLocations() {
+    try {
+      const locations = JSON.parse(localStorage.getItem(STORE_LOCATIONS_KEY) || "{}");
+      return locations && typeof locations === "object" && !Array.isArray(locations) ? locations : {};
+    } catch (error) {
+      return {};
+    }
+  }
+
+  function getStoreLocation(storeCode) {
+    return String(loadStoreLocations()[storeCode] || "-");
+  }
+
+  function loadPresence() {
+    try {
+      const presence = JSON.parse(localStorage.getItem(PRESENCE_KEY) || "{}");
+      return presence && typeof presence === "object" && !Array.isArray(presence) ? presence : {};
+    } catch (error) {
+      return {};
+    }
+  }
+
+  function isAccountOnline(account) {
+    const seenAt = Number(loadPresence()[`${account.role}:${account.storeCode}:${account.username}`] || 0);
+    return Date.now() - seenAt < 60000;
+  }
+
+  function isStoreOnline(storeCode) {
+    if (!isStoreActive(storeCode)) return false;
+    return loadStoreAccounts().some(account =>
+      account.storeCode === storeCode && isAccountOnline(account)
+    );
+  }
+
+  function updatePresence(online) {
+    if (!currentUsername || !currentRole) return;
+    const presence = loadPresence();
+    const key = `${currentRole}:${currentStoreCode}:${currentUsername}`;
+    if (online) {
+      presence[key] = Date.now();
+    } else {
+      delete presence[key];
+    }
+    try {
+      localStorage.setItem(PRESENCE_KEY, JSON.stringify(presence));
+    } catch (error) {
+      console.error("Presence update failed:", error);
+    }
+  }
+
+  function loadStoreAccounts() {
+    return JSON.parse(localStorage.getItem(STORE_ACCOUNTS_KEY) || "[]");
+  }
+
+  async function handleLogin(event) {
+    event.preventDefault();
+
+    const role = loginRoleOverride || document.getElementById("login-role").value;
+    const password = document.getElementById("login-password").value;
+    const username = document.getElementById("login-username").value.trim().toLowerCase();
+    const storeCode = document.getElementById("login-shop-code").value.trim().toUpperCase();
+    const error = document.getElementById("login-error");
+
+    if (getFailedLoginAttempts(role, username, role === "admin" ? "" : storeCode) >= 3) {
+      error.textContent = "Si'a sadii yaaltee waan turteef bilookii ta'eera.";
+      error.style.display = "block";
+      blockAccount(role, username, role === "admin" ? "" : storeCode);
+      openFailedLoginEmail(role, username, role === "admin" ? "" : storeCode);
+      return;
+    }
+    if (isAccountBlocked(role, username, role === "admin" ? "" : storeCode)) {
+      error.textContent = "Si'a sadii yaaltee waan turteef bilookii ta'eera.";
+      error.style.display = "block";
+      return;
+    }
+
+    if (!/^[a-z0-9._-]{3,30}$/.test(username)) {
+      error.textContent = "Username qubee/lakkoofsa 3 hanga 30 qabu galchi.";
+      error.style.display = "block";
+      document.getElementById("login-username").focus();
+      return;
+    }
+
+    if (role === "admin") {
+      const savedPasswordHash = localStorage.getItem(ADMIN_PASSWORD_HASH_KEY);
+      const savedAdminUsername = localStorage.getItem(ADMIN_USERNAME_KEY);
+      if (savedPasswordHash === null || savedAdminUsername === null) {
+        const confirmation = document.getElementById("login-admin-password-confirm").value;
+        if (password.length < 8) {
+          error.textContent = "Admin password qubee/lakkoofsa yoo xiqqaate 8 qabaachuu qaba.";
+          error.style.display = "block";
+          return;
+        }
+        if (password !== confirmation) {
+          error.textContent = "Admin password lamaan wal hin fakkaatan.";
+          error.style.display = "block";
+          return;
+        }
+        try {
+          localStorage.setItem(ADMIN_PASSWORD_HASH_KEY, await hashPassword(password));
+          localStorage.setItem(ADMIN_USERNAME_KEY, username);
+          clearFailedLoginAttempts(role, username, "");
+        } catch (storageError) {
+          console.error(storageError);
+          error.textContent = "Admin password kuusuu hin dandeenye. Browser storage ilaali.";
+          error.style.display = "block";
+          return;
+        }
+      } else {
+        if (username !== savedAdminUsername) {
+          const count = handleFailedLoginAttempt(role, username, "");
+          error.textContent = count >= 3
+            ? "Yaalii si'a 3 xumurameera. Email Super Admin bana."
+            : `Super Admin username dogoggoraa dha. Yaalii ${count}/3.`;
+          error.style.display = "block";
+          document.getElementById("login-username").focus();
+          return;
+        }
+        let enteredPasswordHash;
+        try {
+          enteredPasswordHash = await hashPassword(password);
+        } catch (hashError) {
+          console.error(hashError);
+          error.textContent = "Admin password mirkaneessuu hin dandeenye.";
+          error.style.display = "block";
+          return;
+        }
+        if (enteredPasswordHash !== savedPasswordHash) {
+          const count = handleFailedLoginAttempt(role, username, "");
+          error.textContent = count >= 3
+            ? "Yaalii si'a 3 xumurameera. Email Super Admin bana."
+            : `Admin password dogoggoraa dha. Yaalii ${count}/3.`;
+          error.style.display = "block";
+          document.getElementById("login-password").focus();
+          return;
+        }
+        clearFailedLoginAttempts(role, username, "");
+      }
+
+      storeCodes = loadRegisteredStoreCodes();
+      currentStoreCode = "";
+      currentRecordsKey = "";
+      currentInventoryKey = "";
+      currentAccountName = "";
+      records = [];
+    } else {
+      if (!/^[A-Z0-9_-]{1,20}$/.test(storeCode)) {
+        error.textContent = "Koodii suuqii qubee ykn lakkoofsa 1 hanga 20 qabu galchi.";
+        error.style.display = "block";
+        document.getElementById("login-shop-code").focus();
+        return;
+      }
+
+      const account = loadStoreAccounts().find(item =>
+        item.username === username &&
+        item.role === role &&
+        item.storeCode === storeCode
+      );
+      let enteredPasswordHash;
+      try {
+        enteredPasswordHash = await hashPassword(password);
+      } catch (hashError) {
+        console.error(hashError);
+        error.textContent = "Password mirkaneessuu hin dandeenye.";
+        error.style.display = "block";
+        return;
+      }
+
+      if (!account || enteredPasswordHash !== account.passwordHash) {
+        const count = handleFailedLoginAttempt(role, username, storeCode);
+        error.textContent = count >= 3
+          ? "Yaalii si'a 3 xumurameera. Email seeraa bana."
+          : `Username ykn password dogoggoraa dha. Yaalii ${count}/3.`;
+        error.style.display = "block";
+        document.getElementById("login-password").focus();
+        return;
+      }
+
+      if (!loadRegisteredStoreCodes().includes(storeCode)) {
+        error.textContent = "Koodii suuqii kana qopheessaan/admin galmeessuu qaba.";
+        error.style.display = "block";
+        document.getElementById("login-shop-code").focus();
+        return;
+      }
+      clearFailedLoginAttempts(role, username, storeCode);
+      if (!isStoreActive(storeCode)) {
+        error.textContent = "Suuqii kun Block ta'eera. Super Admin haala isaa akka fayyadamu godhaa eeguu barbaadda.";
+        error.style.display = "block";
+        document.getElementById("login-shop-code").focus();
+        return;
+      }
+
+      currentStoreCode = storeCode;
+      currentAccountName = account.fullName;
+      loadRecordsForStore(storeCode);
+    }
+
+    error.style.display = "none";
+    currentRole = role;
+    currentUsername = username;
+    updatePresence(true);
+    window.clearInterval(window.__agartuPresenceTimer);
+    window.__agartuPresenceTimer = window.setInterval(() => updatePresence(true), 20000);
+    document.getElementById("password-change-message").style.display = "none";
+    document.getElementById("admin-reset-message").style.display = "none";
+    document.getElementById("login-screen").classList.add("hidden");
+    document.getElementById("app-container").classList.remove("hidden");
+    document.getElementById("store-code-title").textContent = currentStoreCode;
+    document.querySelector(".store-code-display").classList.toggle("hidden", role === "admin");
+    document.getElementById("worker-view").classList.toggle("hidden", role !== "worker");
+    document.getElementById("owner-view").classList.toggle("hidden", role !== "owner");
+    document.getElementById("admin-view").classList.toggle("hidden", role !== "admin");
+    document.getElementById("password-settings").classList.toggle("hidden", role === "admin");
+    if (role === "admin") {
+      storeAccounts = loadStoreAccounts();
+      renderStoreCodes();
+      renderStoreAccounts();
+      renderUnauthorizedAttempts();
+      switchAccountAdminOption("codes");
+    } else {
+      const workerNameInput = document.getElementById("worker-name");
+      workerNameInput.value = role === "worker" ? currentAccountName : "";
+      workerNameInput.readOnly = role === "worker";
+      render();
+    }
+    document.getElementById("login-username").value = "";
+    document.getElementById("login-password").value = "";
+    document.getElementById("login-admin-password-confirm").value = "";
+    document.getElementById("owner-new-worker-name").value = "";
+    document.getElementById("owner-new-worker-username").value = "";
+    document.getElementById("owner-new-worker-password").value = "";
+    hidePassword("login-password");
+    hidePassword("login-admin-password-confirm");
+    hidePassword("owner-new-worker-password");
+    updateLoginFields();
+  }
+
+  function loadRecordsForStore(storeCode) {
+    currentRecordsKey = `${STORE_RECORDS_KEY_PREFIX}${storeCode}`;
+    currentInventoryKey = `${STORE_INVENTORY_KEY_PREFIX}${storeCode}`;
+    const storeRecords = localStorage.getItem(currentRecordsKey);
+
+    if (storeRecords !== null) {
+      records = JSON.parse(storeRecords);
+      if (localStorage.getItem(LEGACY_MIGRATION_KEY) !== "1") {
+        localStorage.setItem(LEGACY_MIGRATION_KEY, "1");
+      }
+      return;
+    }
+
+    const migrationDone = localStorage.getItem(LEGACY_MIGRATION_KEY) === "1";
+    const legacyRecords = migrationDone ? null : localStorage.getItem(LEGACY_RECORDS_KEY);
+    records = legacyRecords === null ? [] : JSON.parse(legacyRecords);
+    if (legacyRecords !== null) {
+      localStorage.setItem(currentRecordsKey, JSON.stringify(records));
+    }
+    if (!migrationDone) {
+      localStorage.setItem(LEGACY_MIGRATION_KEY, "1");
+    }
+  }
+
+  function logout() {
+    loginRoleOverride = "";
+    updatePresence(false);
+    window.clearInterval(window.__agartuPresenceTimer);
+    currentRole = null;
+    currentUsername = "";
+    currentStoreCode = "";
+    currentRecordsKey = "";
+    currentInventoryKey = "";
+    currentAccountName = "";
+    records = [];
+    document.getElementById("app-container").classList.add("hidden");
+    document.getElementById("password-settings").classList.add("hidden");
+    document.getElementById("login-screen").classList.remove("hidden");
+    document.getElementById("login-password").value = "";
+    document.getElementById("login-admin-password-confirm").value = "";
+    document.getElementById("owner-new-worker-name").value = "";
+    document.getElementById("owner-new-worker-username").value = "";
+    document.getElementById("owner-new-worker-password").value = "";
+    hidePassword("login-password");
+    hidePassword("login-admin-password-confirm");
+    hidePassword("owner-new-worker-password");
+    document.getElementById("login-error").style.display = "none";
+    document.getElementById("forgot-password-message").classList.add("hidden");
+    const workerNameInput = document.getElementById("worker-name");
+    workerNameInput.value = "";
+    workerNameInput.readOnly = false;
+    updateLoginFields();
+  }
+
+  function refreshCurrentView() {
+    if (currentRole === "admin") {
+      storeAccounts = loadStoreAccounts();
+      renderStoreCodes();
+      renderStoreAccounts();
+      return;
+    }
+
+    if (currentRole === "owner" || currentRole === "worker") {
+      loadRecordsForStore(currentStoreCode);
+      render();
+    }
+  }
+
+  function registerStoreCode(event) {
+    event.preventDefault();
+    const input = document.getElementById("admin-store-code");
+    const locationInput = document.getElementById("admin-store-location");
+    const code = input.value.trim().toUpperCase();
+    const location = locationInput.value.trim();
+    const message = document.getElementById("admin-message");
+    const validCode = /^[A-Z0-9_-]{1,20}$/.test(code);
+
+    if (currentRole !== "admin") {
+      message.className = "error-msg";
+      message.textContent = "Super Admin qofatu koodii suuqii galmeessuu danda'a.";
+      message.style.display = "block";
+      return;
+    }
+
+    if (!validCode) {
+      message.className = "error-msg";
+      message.textContent = "Koodii qubee ykn lakkoofsa 1 hanga 20 qabu galchi.";
+      message.style.display = "block";
+      return;
+    }
+    if (!location) {
+      message.className = "error-msg";
+      message.textContent = "Magaalaa suuqiin itti argamu galchi.";
+      message.style.display = "block";
+      locationInput.focus();
+      return;
+    }
+
+    if (storeCodes.includes(code)) {
+      message.className = "error-msg";
+      message.textContent = "Koodiin kun duraan galmaa'eera.";
+      message.style.display = "block";
+      return;
+    }
+
+    storeCodes.unshift(code);
+    try {
+      localStorage.setItem(STORE_CODES_KEY, JSON.stringify(storeCodes));
+      const locations = loadStoreLocations();
+      locations[code] = location;
+      localStorage.setItem(STORE_LOCATIONS_KEY, JSON.stringify(locations));
+      BLOCKED_ACCOUNTS_KEY, JSON.stringify(locations));
+    } catch (storageError) {
+      console.error(storageError);
+      storeCodes.shift();
+      message.className = "error-msg";
+      message.textContent = "Koodii kuusuu hin dandeenye. Browser storage ilaali.";
+      message.style.display = "block";
+      return;
+    }
+    input.value = "";
+    locationInput.value = "";
+    message.className = "success-msg";
+    message.textContent = `Koodii ${code} milkaa'inaan galmaa'e.`;
+    message.style.display = "block";
+    renderStoreCodes();
+  }
+
+  function deleteStoreCode(code) {
+    const message = document.getElementById("admin-message");
+    if (currentRole !== "admin") {
+      message.className = "error-msg";
+      message.textContent = "Super Admin qofatu suuqii haquu danda'a.";
+      message.style.display = "block";
+      return;
+    }
+    if (!window.confirm(`Suuqii ${code} fi accountwwan, galmee, fi inventory isaa hunda haquu barbaaddaa?`)) {
+      return;
+    }
+
+    const remainingCodes = storeCodes.filter(item => item !== code);
+    const remainingAccounts = loadStoreAccounts().filter(account => account.storeCode !== code);
+
+    try {
+      localStorage.setItem(STORE_CODES_KEY, JSON.stringify(remainingCodes));
+      localStorage.setItem(STORE_ACCOUNTS_KEY, JSON.stringify(remainingAccounts));
+      localStorage.removeItem(`${STORE_RECORDS_KEY_PREFIX}${code}`);
+      localStorage.removeItem(`${STORE_INVENTORY_KEY_PREFIX}${code}`);
+      const statuses = loadStoreStatuses();
+      delete statuses[code];
+      localStorage.setItem(STORE_STATUS_KEY, JSON.stringify(statuses));
+      const locations = loadStoreLocations();
+      delete locations[code];
+      localStorage.setItem(STORE_LOCATIONS_KEY, JSON.stringify(locations));
+    } catch (storageError) {
+      console.error(storageError);
+      message.className = "error-msg";
+      message.textContent = "Suuqii haquu hin dandeenye. Browser storage ilaali.";
+      message.style.display = "block";
+      return;
+    }
+
+    storeCodes = remainingCodes;
+    storeAccounts = remainingAccounts;
+    message.className = "success-msg";
+    message.textContent = `Suuqii ${code}, accountwwan fi galmeen isaa haqame.`;
+    message.style.display = "block";
+    renderStoreCodes();
+    renderStoreAccounts();
+  }
+
+  function toggleStoreStatus(code) {
+    const message = document.getElementById("admin-message");
+    if (currentRole !== "admin") {
+      message.className = "error-msg";
+      message.textContent = "Super Admin qofatu haala suuqii jijjiiruu danda'a.";
+      message.style.display = "block";
+      return;
+    }
+
+    const statuses = loadStoreStatuses();
+    const active = isStoreActive(code);
+    statuses[code] = active ? "disabled" : "active";
+    try {
+      localStorage.setItem(STORE_STATUS_KEY, JSON.stringify(statuses));
+    } catch (storageError) {
+      console.error(storageError);
+      message.className = "error-msg";
+      message.textContent = "Haala suuqii kuusuu hin dandeenye.";
+      message.style.display = "block";
+      return;
+    }
+
+    message.className = "success-msg";
+    message.textContent = active
+      ? `Suuqii ${code} Block ta'eera; fayyadamuu hin danda'u.`
+      : `Suuqii ${code} Unblock ta'eera; fayyadamuu ni danda'a.`;
+    message.style.display = "block";
+    renderStoreCodes();
+  }
+
+  function renderStoreCodes() {
+    const table = document.getElementById("registered-store-codes");
+    const count = document.getElementById("registered-store-count");
+    if (count) {
+      count.innerHTML = `<strong>Koodii Suuqii fi Baay’ina:</strong> ${storeCodes.length}`;
+    }
+    table.replaceChildren();
+    const accountStoreSelect = document.getElementById("account-store-code");
+    accountStoreSelect.replaceChildren();
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    const activeStoreCount = storeCodes.filter(isStoreActive).length;
+    placeholder.textContent = activeStoreCount
+      ? "Koodii filadhu"
+      : (storeCodes.length ? "Suuqii active hin jiru" : "Jalqaba koodii galmeessi");
+    placeholder.disabled = true;
+    placeholder.selected = true;
+    accountStoreSelect.appendChild(placeholder);
+
+    storeCodes.filter(isStoreActive).forEach(code => {
+      const option = document.createElement("option");
+      option.value = code;
+      option.textContent = code;
+      accountStoreSelect.appendChild(option);
+    });
+
+    if (!storeCodes.length) {
+      const row = document.createElement("tr");
+      const cell = addCell(row, "Koodiin suuqii ammaaf hin galmaa'in.");
+      cell.colSpan = 5;
+      table.appendChild(row);
+      return;
+    }
+
+    storeCodes.forEach(code => {
+      const row = document.createElement("tr");
+      addCell(row, code);
+      addCell(row, getStoreLocation(code));
+      addCell(row, isStoreActive(code) ? "Active" : "Blocked");
+      addCell(row, isStoreOnline(code) ? "🟢 Online" : "⚪ Offline");
+      const actionCell = document.createElement("td");
+      const toggleButton = document.createElement("button");
+      toggleButton.type = "button";
+      toggleButton.className = isStoreActive(code)
+        ? "icon-action disable-store"
+        : "icon-action enable-store";
+      toggleButton.textContent = isStoreActive(code) ? "Block" : "Unblock";
+      toggleButton.setAttribute("aria-label", isStoreActive(code)
+        ? `Suuqii ${code} block godhi`
+        : `Suuqii ${code} unblock godhi`);
+      toggleButton.title = isStoreActive(code) ? "Block" : "Unblock";
+      toggleButton.addEventListener("click", () => toggleStoreStatus(code));
+      actionCell.appendChild(toggleButton);
+      row.appendChild(actionCell);
+      table.appendChild(row);
+    });
+
+  }
+
+  async function createStoreAccount(event) {
+    event.preventDefault();
+    const message = document.getElementById("account-message");
+    const fullName = document.getElementById("account-full-name").value.trim();
+    const username = document.getElementById("account-username").value.trim().toLowerCase();
+    const password = document.getElementById("account-password").value;
+    const role = document.getElementById("account-role").value;
+    const storeCode = document.getElementById("account-store-code").value;
+
+    if (currentRole !== "admin") {
+      message.className = "error-msg";
+      message.textContent = "Super Admin qofatu account uumuu danda'a.";
+      message.style.display = "block";
+      return;
+    }
+    if (!fullName || !/^[a-z0-9._-]{3,30}$/.test(username) || password.length < 8) {
+      message.className = "error-msg";
+      message.textContent = "Maqaa guutuu, username (3-30) fi password yoo xiqqaate qubee/lakkoofsa 8 galchi.";
+      message.style.display = "block";
+      return;
+    }
+    if (!storeCodes.includes(storeCode)) {
+      message.className = "error-msg";
+      message.textContent = "Koodii suuqii galmaa'e filadhu.";
+      message.style.display = "block";
+      return;
+    }
+    if (!isStoreActive(storeCode)) {
+      message.className = "error-msg";
+      message.textContent = "Suuqii kun Block ta'eera; account haraa uumuu hin dandeessu.";
+      message.style.display = "block";
+      return;
+    }
+
+    storeAccounts = loadStoreAccounts();
+    if (storeAccounts.some(account => account.username === username)) {
+      message.className = "error-msg";
+      message.textContent = "Username kun account biraaf duraan galmaa'eera.";
+      message.style.display = "block";
+      return;
+    }
+
+    let passwordHash;
+    try {
+      passwordHash = await hashPassword(password);
+    } catch (hashError) {
+      console.error(hashError);
+      message.className = "error-msg";
+      message.textContent = "Password kuusuu hin dandeenye.";
+      message.style.display = "block";
+      return;
+    }
+
+    const account = {
+      id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+      fullName,
+      username,
+      passwordHash,
+      role,
+      storeCode
+    };
+    const updatedAccounts = [account, ...storeAccounts];
+    try {
+      localStorage.setItem(STORE_ACCOUNTS_KEY, JSON.stringify(updatedAccounts));
+      unblockAccount(account.role, account.username, account.storeCode);
+      clearFailedLoginAttempts(account.role, account.username, account.storeCode);
+    } catch (storageError) {
+      console.error(storageError);
+      message.className = "error-msg";
+      message.textContent = "Account kuusuu hin dandeenye. Browser storage ilaali.";
+      message.style.display = "block";
+      return;
+    }
+
+    storeAccounts = updatedAccounts;
+    document.getElementById("account-full-name").value = "";
+    document.getElementById("account-username").value = "";
+    document.getElementById("account-password").value = "";
+    hidePassword("account-password");
+    message.className = "success-msg";
+    message.textContent = `Account ${username} milkaa'inaan uumame.`;
+    message.style.display = "block";
+    renderStoreAccounts();
+  }
+
+  async function changeSuperAdminPasswordFromOption(event) {
+    event.preventDefault();
+    const message = document.getElementById("admin-password-change-message");
+    const currentPassword = document.getElementById("admin-option-current-password").value;
+    const newPassword = document.getElementById("admin-option-new-password").value;
+    const confirmation = document.getElementById("admin-option-confirm-password").value;
+
+    if (newPassword.length < 8) {
+      message.className = "error-msg";
+      message.textContent = "Password haaraan yoo xiqqaate qubee/lakkoofsa 8 qabaachuu qaba.";
+      message.style.display = "block";
+      return;
+    }
+    if (newPassword !== confirmation) {
+      message.className = "error-msg";
+      message.textContent = "Password haaraa lamaan wal hin fakkaatan.";
+      message.style.display = "block";
+      return;
+    }
+
+    const currentHash = await hashPassword(currentPassword);
+    const newHash = await hashPassword(newPassword);
+    if (currentHash !== localStorage.getItem(ADMIN_PASSWORD_HASH_KEY)) {
+      message.className = "error-msg";
+      message.textContent = "Password amma jiru dogoggoraa dha.";
+      message.style.display = "block";
+      return;
+    }
+    try {
+      localStorage.setItem(ADMIN_PASSWORD_HASH_KEY, newHash);
+    } catch (storageError) {
+      console.error(storageError);
+      message.className = "error-msg";
+      message.textContent = "Password haaraa kuusuu hin dandeenye.";
+      message.style.display = "block";
+      return;
+    }
+
+    ["admin-option-current-password", "admin-option-new-password", "admin-option-confirm-password"].forEach(id => {
+      document.getElementById(id).value = "";
+    });
+    message.className = "success-msg";
+    message.textContent = "Super Admin password milkaa'inaan jijjiirame.";
+    message.style.display = "block";
+  }
+
+  async function changePassword(event) {
+    event.preventDefault();
+    const message = document.getElementById("password-change-message");
+    const currentPassword = document.getElementById("current-password").value;
+    const newPassword = document.getElementById("new-password").value;
+    const confirmation = document.getElementById("confirm-password").value;
+
+    if (newPassword.length < 8) {
+      message.className = "error-msg";
+      message.textContent = "Password haaraan yoo xiqqaate qubee/lakkoofsa 8 qabaachuu qaba.";
+      message.style.display = "block";
+      return;
+    }
+    if (newPassword !== confirmation) {
+      message.className = "error-msg";
+      message.textContent = "Password haaraa lamaan wal hin fakkaatan.";
+      message.style.display = "block";
+      return;
+    }
+
+    let currentHash;
+    let newHash;
+    try {
+      currentHash = await hashPassword(currentPassword);
+      newHash = await hashPassword(newPassword);
+    } catch (hashError) {
+      console.error(hashError);
+      message.className = "error-msg";
+      message.textContent = "Password mirkaneessuu hin dandeenye.";
+      message.style.display = "block";
+      return;
+    }
+
+    if (currentRole === "admin") {
+      if (currentHash !== localStorage.getItem(ADMIN_PASSWORD_HASH_KEY)) {
+        message.className = "error-msg";
+        message.textContent = "Password amma jiru dogoggoraa dha.";
+        message.style.display = "block";
+        return;
+      }
+      try {
+        localStorage.setItem(ADMIN_PASSWORD_HASH_KEY, newHash);
+      } catch (storageError) {
+        console.error(storageError);
+        message.className = "error-msg";
+        message.textContent = "Password haaraa kuusuu hin dandeenye.";
+        message.style.display = "block";
+        return;
+      }
+    } else {
+      const accounts = loadStoreAccounts();
+      const accountIndex = accounts.findIndex(account =>
+        account.username === currentUsername &&
+        account.role === currentRole &&
+        account.storeCode === currentStoreCode
+      );
+      if (accountIndex < 0 || currentHash !== accounts[accountIndex].passwordHash) {
+        message.className = "error-msg";
+        message.textContent = "Password amma jiru dogoggoraa dha.";
+        message.style.display = "block";
+        return;
+      }
+      accounts[accountIndex].passwordHash = newHash;
+      try {
+        localStorage.setItem(STORE_ACCOUNTS_KEY, JSON.stringify(accounts));
+      } catch (storageError) {
+        console.error(storageError);
+        message.className = "error-msg";
+        message.textContent = "Password haaraa kuusuu hin dandeenye.";
+        message.style.display = "block";
+        return;
+      }
+      storeAccounts = accounts;
+    }
+
+    ["current-password", "new-password", "confirm-password"].forEach(id => {
+      document.getElementById(id).value = "";
+      hidePassword(id);
+    });
+    message.className = "success-msg";
+    message.textContent = "Password milkaa'inaan jijjiirame.";
+    message.style.display = "block";
+  }
+
+  async function resetStoreAccountPassword(event) {
+    event.preventDefault();
+    const message = document.getElementById("admin-reset-message");
+    const accountId = document.getElementById("reset-account").value;
+    const newPassword = document.getElementById("reset-new-password").value;
+    const confirmation = document.getElementById("reset-confirm-password").value;
+
+    if (currentRole !== "admin") {
+      message.className = "error-msg";
+      message.textContent = "Super Admin qofatu password account reset gochuu danda'a.";
+      message.style.display = "block";
+      return;
+    }
+    if (newPassword.length < 8 || newPassword !== confirmation) {
+      message.className = "error-msg";
+      message.textContent = newPassword.length < 8
+        ? "Password haaraan yoo xiqqaate qubee/lakkoofsa 8 qabaachuu qaba."
+        : "Password haaraa lamaan wal hin fakkaatan.";
+      message.style.display = "block";
+      return;
+    }
+
+    storeAccounts = loadStoreAccounts();
+    const account = storeAccounts.find(item => String(item.id) === accountId);
+    if (!account) {
+      message.className = "error-msg";
+      message.textContent = "Account filatame hin argamne.";
+      message.style.display = "block";
+      return;
+    }
+
+    let passwordHash;
+    try {
+      passwordHash = await hashPassword(newPassword);
+    } catch (hashError) {
+      console.error(hashError);
+      message.className = "error-msg";
+      message.textContent = "Password haaraa qopheessuu hin dandeenye.";
+      message.style.display = "block";
+      return;
+    }
+    account.passwordHash = passwordHash;
+    try {
+      localStorage.setItem(STORE_ACCOUNTS_KEY, JSON.stringify(storeAccounts));
+    } catch (storageError) {
+      console.error(storageError);
+      message.className = "error-msg";
+      message.textContent = "Password haaraa kuusuu hin dandeenye.";
+      message.style.display = "block";
+      return;
+    }
+    unblockAccount(account.role, account.username, account.storeCode);
+    clearFailedLoginAttempts(account.role, account.username, account.storeCode);
+
+    ["reset-new-password", "reset-confirm-password"].forEach(id => {
+      document.getElementById(id).value = "";
+      hidePassword(id);
+    });
+    message.className = "success-msg";
+    message.textContent = `Password account ${account.username} jijjiirame; block irraa baheera.`;
+    message.style.display = "block";
+    renderStoreAccounts();
+    renderUnauthorizedAttempts();
+  }
+
+  function deleteStoreAccount(accountId) {
+    const message = document.getElementById("account-delete-message");
+    if (currentRole !== "admin") {
+      message.className = "error-msg";
+      message.textContent = "Super Admin qofatu account haquu danda'a.";
+      message.style.display = "block";
+      return;
+    }
+
+    const accounts = loadStoreAccounts();
+    const account = accounts.find(item => String(item.id) === String(accountId));
+    if (!account) {
+      message.className = "error-msg";
+      message.textContent = "Account filatame hin argamne.";
+      message.style.display = "block";
+      return;
+    }
+    if (!confirm(`Account ${account.username} haquu barbaaddaa? Galmee hojii fi koodiin suuqii hin haqaman.`)) {
+      return;
+    }
+
+    const updatedAccounts = accounts.filter(item => String(item.id) !== String(accountId));
+    try {
+      localStorage.setItem(STORE_ACCOUNTS_KEY, JSON.stringify(updatedAccounts));
+    } catch (storageError) {
+      console.error(storageError);
+      message.className = "error-msg";
+      message.textContent = "Account haquu hin dandeenye. Browser storage ilaali.";
+      message.style.display = "block";
+      return;
+    }
+
+    storeAccounts = updatedAccounts;
+    renderStoreAccounts();
+    message.className = "success-msg";
+    message.textContent = `Account ${account.username} haqameera. Galmeen hojii fi koodiin suuqii akkuma jirutti hafa.`;
+    message.style.display = "block";
+  }
+
+  function renderStoreAccounts() {
+    const table = document.getElementById("registered-store-accounts");
+    const pagination = document.getElementById("account-pagination");
+    table.replaceChildren();
+    const resetAccountSelect = document.getElementById("reset-account");
+    resetAccountSelect.replaceChildren();
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = storeAccounts.length ? "Account filadhu" : "Account hin jiru";
+    placeholder.disabled = true;
+    placeholder.selected = true;
+    resetAccountSelect.appendChild(placeholder);
+
+    storeAccounts.forEach(account => {
+      const option = document.createElement("option");
+      option.value = String(account.id);
+      option.textContent = `${account.fullName} (${account.username} - ${account.storeCode})`;
+      resetAccountSelect.appendChild(option);
+    });
+
+    if (!storeAccounts.length) {
+      const row = document.createElement("tr");
+      const cell = addCell(row, "Account ammaaf hin uumamne.");
+      cell.colSpan = 7;
+      pagination.replaceChildren();
+      renderBlockedAccountList();
+      table.appendChild(row);
+      return;
+    }
+
+    const totalPages = Math.ceil(storeAccounts.length / ACCOUNT_PAGE_SIZE);
+    accountCurrentPage = Math.min(accountCurrentPage, totalPages);
+    const startIndex = (accountCurrentPage - 1) * ACCOUNT_PAGE_SIZE;
+    const visibleAccounts = storeAccounts.slice(startIndex, startIndex + ACCOUNT_PAGE_SIZE);
+
+    visibleAccounts.forEach((account, visibleIndex) => {
+      const row = document.createElement("tr");
+      addCell(row, String(startIndex + visibleIndex + 1));
+      addCell(row, account.fullName);
+      addCell(row, account.username);
+      addCell(row, account.role === "owner" ? "Abbaa Qabeenyaa" : "Hojjetaa Suuqii");
+      addCell(row, account.storeCode);
+      const blocked = isAccountBlocked(account.role, account.username, account.storeCode);
+      addCell(row, blocked ? "Blocked" : (isAccountOnline(account) ? "🟢 Online" : "⚪ Offline"));
+      const actionCell = document.createElement("td");
+      if (blocked) {
+        const unblockButton = document.createElement("button");
+        unblockButton.type = "button";
+        unblockButton.className = "icon-action enable-store";
+        unblockButton.textContent = "Unblock";
+        unblockButton.addEventListener("click", () => {
+          unblockAccount(account.role, account.username, account.storeCode);
+          clearFailedLoginAttempts(account.role, account.username, account.storeCode);
+          renderStoreAccounts();
+        });
+        actionCell.appendChild(unblockButton);
+      }
+      const deleteButton = document.createElement("button");
+      deleteButton.type = "button";
+      deleteButton.className = "icon-action delete-action";
+      deleteButton.textContent = "Haqi";
+      deleteButton.setAttribute("aria-label", `Account ${account.username} haqi`);
+      deleteButton.title = "Haqi";
+      deleteButton.addEventListener("click", () => deleteStoreAccount(account.id));
+      actionCell.appendChild(deleteButton);
+      row.appendChild(actionCell);
+      table.appendChild(row);
+    });
+
+    pagination.replaceChildren();
+    for (let page = 1; page <= totalPages; page++) {
+      const rangeStart = (page - 1) * ACCOUNT_PAGE_SIZE + 1;
+      const rangeEnd = Math.min(page * ACCOUNT_PAGE_SIZE, storeAccounts.length);
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "icon-action";
+      button.textContent = `${rangeStart}-${rangeEnd}`;
+      button.disabled = page === accountCurrentPage;
+      button.addEventListener("click", () => {
+        accountCurrentPage = page;
+        renderStoreAccounts();
+      });
+      pagination.appendChild(button);
+    }
+    renderBlockedAccountList();
+  }
+
+  function renderOwnerBlockedWorkers() {
+    const container = document.getElementById("owner-blocked-workers");
+    if (!container) return;
+    container.replaceChildren();
+    const blocked = loadBlockedAccounts();
+    const blockedWorkers = loadStoreAccounts().filter(account =>
+      account.role === "worker" &&
+      account.storeCode === currentStoreCode &&
+      blocked[`worker:${account.storeCode}:${account.username}`] === true
+    );
+    if (!blockedWorkers.length) return;
+
+    const heading = document.createElement("h4");
+    heading.textContent = "Hojjettoota Block ta'an";
+    container.appendChild(heading);
+    blockedWorkers.forEach(account => {
+      const row = document.createElement("div");
+      row.style.marginBottom = "5px";
+      row.append(`@${account.username} `);
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "icon-action enable-store";
+      button.textContent = "Unblock";
+      button.addEventListener("click", () => {
+        unblockAccount("worker", account.username, account.storeCode);
+        clearFailedLoginAttempts("worker", account.username, account.storeCode);
+        renderOwnerBlockedWorkers();
+      });
+      row.appendChild(button);
+      container.appendChild(row);
+    });
+  }
+
+  function renderBlockedAccountList() {
+    const container = document.getElementById("blocked-account-list");
+    if (!container) return;
+    container.replaceChildren();
+
+    const blockedAccounts = loadStoreAccounts().filter(account =>
+      isAccountBlocked(account.role, account.username, account.storeCode)
+    );
+
+    const heading = document.createElement("h3");
+    heading.textContent = "🚫 Accounts Block ta'an";
+    container.appendChild(heading);
+
+    if (!blockedAccounts.length) {
+      const empty = document.createElement("p");
+      empty.textContent = "Account block ta'e hin jiru.";
+      container.appendChild(empty);
+      return;
+    }
+
+    const table = document.createElement("table");
+    table.style.minWidth = "0";
+    const thead = document.createElement("thead");
+    const headerRow = document.createElement("tr");
+    ["Maqaa", "Username", "Gahee", "Suuqii", "Gocha"].forEach(title => addCell(headerRow, title));
+    thead.appendChild(headerRow);
+    table.appendChild(thead);
+
+    const tbody = document.createElement("tbody");
+    blockedAccounts.forEach(account => {
+      const row = document.createElement("tr");
+      addCell(row, account.fullName);
+      addCell(row, account.username);
+      addCell(row, account.role === "owner" ? "Abbaa Qabeenyaa" : "Hojjetaa Suuqii");
+      addCell(row, account.storeCode);
+      const actionCell = document.createElement("td");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "icon-action enable-store";
+      button.textContent = "Unblock";
+      button.addEventListener("click", () => {
+        unblockAccount(account.role, account.username, account.storeCode);
+        clearFailedLoginAttempts(account.role, account.username, account.storeCode);
+        renderStoreAccounts();
+      });
+      actionCell.appendChild(button);
+      row.appendChild(actionCell);
+      tbody.appendChild(row);
+    });
+    table.appendChild(tbody);
+    container.appendChild(table);
+  }
+
+  async function createOwnerWorkerAccount(event) {
+    event.preventDefault();
+    const message = document.getElementById("owner-worker-create-message");
+    const fullName = document.getElementById("owner-new-worker-name").value.trim();
+    const username = document.getElementById("owner-new-worker-username").value.trim().toLowerCase();
+    const password = document.getElementById("owner-new-worker-password").value;
+
+    if (currentRole !== "owner" || !currentStoreCode) {
+      message.className = "error-msg";
+      message.textContent = "Abbaan qabeenyaa qofatu hojjetaa suuqii isaa galmeessuu danda'a.";
+      message.style.display = "block";
+      return;
+    }
+    if (!fullName || !/^[a-z0-9._-]{3,30}$/.test(username) || password.length < 8) {
+      message.className = "error-msg";
+      message.textContent = "Maqaa guutuu, username (3-30) fi password yoo xiqqaate qubee/lakkoofsa 8 galchi.";
+      message.style.display = "block";
+      return;
+    }
+
+    const accounts = loadStoreAccounts();
+    if (accounts.some(account => account.username === username)) {
+      message.className = "error-msg";
+      message.textContent = "Username kun account biraaf duraan galmaa'eera.";
+      message.style.display = "block";
+      return;
+    }
+
+    let passwordHash;
+    try {
+      passwordHash = await hashPassword(password);
+    } catch (hashError) {
+      console.error(hashError);
+      message.className = "error-msg";
+      message.textContent = "Password hojjetaa qopheessuu hin dandeenye.";
+      message.style.display = "block";
+      return;
+    }
+
+    const account = {
+      id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+      fullName,
+      username,
+      passwordHash,
+      role: "worker",
+      storeCode: currentStoreCode
+    };
+    const updatedAccounts = [account, ...accounts];
+    try {
+      localStorage.setItem(STORE_ACCOUNTS_KEY, JSON.stringify(updatedAccounts));
+    } catch (storageError) {
+      console.error(storageError);
+      message.className = "error-msg";
+      message.textContent = "Account hojjetaa kuusuu hin dandeenye. Browser storage ilaali.";
+      message.style.display = "block";
+      return;
+    }
+
+    storeAccounts = updatedAccounts;
+    document.getElementById("owner-new-worker-name").value = "";
+    document.getElementById("owner-new-worker-username").value = "";
+    document.getElementById("owner-new-worker-password").value = "";
+    hidePassword("owner-new-worker-password");
+    message.className = "success-msg";
+    message.textContent = `Hojjetaan ${fullName} milkaa'inaan galmaa'e.`;
+    message.style.display = "block";
+  }
+
+  function save(nextRecords) {
+    if (!currentRecordsKey) {
+      throw new Error("Store code must be set before saving records.");
+    }
+    try {
+      localStorage.setItem(currentRecordsKey, JSON.stringify(nextRecords));
+      return true;
+    } catch (storageError) {
+      console.error(storageError);
+      alert("Galmee kuusuu hin dandeenye. Browser storage guutuu ykn hin argamne ta'uu danda'a; jijjiirama hin kuufamne.");
+      return false;
+    }
+  }
+
+  function loadInventoryPurchases() {
+    if (!currentInventoryKey) return [];
+    return JSON.parse(localStorage.getItem(currentInventoryKey) || "[]");
+  }
+
+  function getSaleQuantityAndUnit(record) {
+    const savedQuantity = Number(record.quantity);
+    const savedUnit = String(record.unit || "").trim();
+    if (record.quantity !== undefined && record.quantity !== null &&
+        Number.isFinite(savedQuantity) && savedQuantity > 0 && savedUnit) {
+      return { quantity: savedQuantity, unit: savedUnit };
+    }
+
+    const match = String(record.measurement || "").trim()
+      .match(/^([0-9]+(?:\.[0-9]+)?)\s+(.+)$/);
+    if (!match) return null;
+    const quantity = Number(match[1]);
+    const unit = match[2].trim();
+    return Number.isFinite(quantity) && quantity > 0 && unit
+      ? { quantity, unit }
+      : null;
+  }
+
+  function renderInventory() {
+    if (!currentInventoryKey) return;
+    const purchases = loadInventoryPurchases();
+    const stock = new Map();
+    const getStockEntry = (itemType, unit) => {
+      const name = String(itemType || "").trim();
+      const measure = String(unit || "").trim();
+      if (!name || !measure) return null;
+      const key = JSON.stringify([name.toLowerCase(), measure.toLowerCase()]);
+      if (!stock.has(key)) {
+        stock.set(key, { itemType: name, unit: measure, purchased: 0, sold: 0 });
+      }
+      return stock.get(key);
+    };
+
+    purchases.forEach(purchase => {
+      const quantity = Number(purchase.quantity);
+      const entry = getStockEntry(purchase.itemType, purchase.unit);
+      if (entry && Number.isFinite(quantity) && quantity > 0) {
+        entry.purchased += quantity;
+      }
+    });
+    records.forEach(record => {
+      const quantityAndUnit = getSaleQuantityAndUnit(record);
+      if (!quantityAndUnit) return;
+      const entry = getStockEntry(record.itemType, quantityAndUnit.unit);
+      if (entry) entry.sold += quantityAndUnit.quantity;
+    });
+
+    const stockTable = document.getElementById("inventory-stock-table");
+    stockTable.replaceChildren();
+    const stockEntries = Array.from(stock.values()).sort((first, second) =>
+      first.itemType.localeCompare(second.itemType) || first.unit.localeCompare(second.unit)
+    );
+    if (!stockEntries.length) {
+      const row = document.createElement("tr");
+      const cell = addCell(row, "Meeshaan bitame ykn gurgurame hin galmoofne.");
+      cell.colSpan = 5;
+      stockTable.appendChild(row);
+    } else {
+      stockEntries.forEach(entry => {
+        const row = document.createElement("tr");
+        addCell(row, entry.itemType);
+        addCell(row, entry.unit);
+        addCell(row, entry.purchased.toFixed(2));
+        addCell(row, entry.sold.toFixed(2));
+        const remainingCell = addCell(row, (entry.purchased - entry.sold).toFixed(2));
+        if (entry.purchased - entry.sold < 0) {
+          remainingCell.className = "stock-negative";
+        }
+        stockTable.appendChild(row);
+      });
+    }
+
+    const purchaseTable = document.getElementById("inventory-purchases-table");
+    purchaseTable.replaceChildren();
+    if (!purchases.length) {
+      const row = document.createElement("tr");
+      const cell = addCell(row, "Meeshaan bitame ammaaf hin galmoofne.");
+      cell.colSpan = 4;
+      purchaseTable.appendChild(row);
+      return;
+    }
+    purchases.forEach(purchase => {
+      const row = document.createElement("tr");
+      const date = purchase.timestamp ? new Date(purchase.timestamp) : null;
+      addCell(row, date && !Number.isNaN(date.getTime())
+        ? formatEthiopiaDate(date)
+        : purchase.date || "");
+      addCell(row, purchase.itemType);
+      addCell(row, Number(purchase.quantity).toFixed(2));
+      addCell(row, purchase.unit);
+      purchaseTable.appendChild(row);
+    });
+  }
+
+  function addInventoryPurchase(event) {
+    event.preventDefault();
+    const message = document.getElementById("inventory-purchase-message");
+    const itemType = document.getElementById("inventory-item-type").value.trim();
+    const quantity = Number(document.getElementById("inventory-item-quantity").value);
+    const unit = document.getElementById("inventory-item-unit").value.trim();
+
+    if (currentRole !== "owner" || !currentInventoryKey) {
+      message.className = "error-msg";
+      message.textContent = "Abbaan qabeenyaa qofatu meeshaa suuqii isaa galmeessuu danda'a.";
+      message.style.display = "block";
+      return;
+    }
+    if (!itemType || !Number.isFinite(quantity) || quantity <= 0 || !unit) {
+      message.className = "error-msg";
+      message.textContent = "Maqaa meeshaa, baay'ina fi safartuu sirrii galchi.";
+      message.style.display = "block";
+      return;
+    }
+
+    const purchase = {
+      id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+      timestamp: new Date().toISOString(),
+      itemType,
+      quantity,
+      unit
+    };
+    const purchases = loadInventoryPurchases();
+    try {
+      localStorage.setItem(currentInventoryKey, JSON.stringify([purchase, ...purchases]));
+    } catch (storageError) {
+      console.error(storageError);
+      message.className = "error-msg";
+      message.textContent = "Galmee meeshaa bitame kuusuu hin dandeenye. Browser storage ilaali.";
+      message.style.display = "block";
+      return;
+    }
+
+    document.getElementById("inventory-item-type").value = "";
+    document.getElementById("inventory-item-quantity").value = "";
+    renderInventory();
+    message.className = "success-msg";
+    message.textContent = `${itemType} ${quantity} ${unit} galmaa'e.`;
+    message.style.display = "block";
+  }
+
+  function toggleCreditFields() {
+    const isCredit = document.getElementById("payment-status").value === "Liqii";
+    const creditDetails = document.getElementById("credit-details");
+    const borrowerName = document.getElementById("borrower-name");
+    const borrowerPhone = document.getElementById("borrower-phone");
+
+    creditDetails.classList.toggle("hidden", !isCredit);
+    borrowerName.required = isCredit;
+    borrowerPhone.required = isCredit;
+    if (!isCredit) {
+      borrowerName.value = "";
+      borrowerPhone.value = "";
+    }
+  }
+
+  function addRecord(event) {
+    event.preventDefault();
+
+    const workerName = document.getElementById("worker-name").value.trim();
+    const itemType = document.getElementById("item-type").value.trim();
+    const qty = Number(document.getElementById("item-qty").value);
+    const unit = document.getElementById("item-unit").value.trim();
+    const price = Number(document.getElementById("item-price").value);
+    const status = document.getElementById("payment-status").value;
+    const borrowerName = document.getElementById("borrower-name").value.trim();
+    const borrowerPhone = document.getElementById("borrower-phone").value.trim();
+
+    if (!workerName || !itemType || !unit || !Number.isFinite(qty) || qty <= 0 ||
+        !Number.isFinite(price) || price < 0) {
+      alert("Maqaa, safartuu, baay'ina sirrii fi qarshii sirrii galchi.");
+      return;
+    }
+    if (status === "Liqii" && (!borrowerName || !borrowerPhone)) {
+      alert("Liqii yoo ta'e maqaa fi lakkoofsa bilbilaa nama liqii fudhatee galchi.");
+      return;
+    }
+
+    const createdAt = new Date();
+    const newRecord = {
+      id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+      timestamp: createdAt.toISOString(),
+      dateTime: formatEthiopiaDate(createdAt),
+      workerName,
+      quantity: qty,
+      unit,
+      itemType,
+      measurement: `${qty} ${unit}`,
+      price,
+      status,
+      borrowerName: status === "Liqii" ? borrowerName : "",
+      borrowerPhone: status === "Liqii" ? borrowerPhone : "",
+      creditPaid: status === "Liqii" ? false : null
+    };
+
+    if (!save([newRecord, ...records])) return;
+    records.unshift(newRecord);
+    document.getElementById("item-type").value = "";
+    document.getElementById("item-qty").value = "";
+    document.getElementById("item-price").value = "";
+    document.getElementById("borrower-name").value = "";
+    document.getElementById("borrower-phone").value = "";
+    render();
+  }
+
+  function deleteRecord(id) {
+    if (currentRole !== "owner") {
+      alert("Abbaan qabeenyaa qofatu galmee haquu danda'a.");
+      return;
+    }
+    if (!confirm("Galmee kana haquu barbaaddaa?")) return;
+    const remainingRecords = records.filter(record => String(record.id) !== String(id));
+    if (!save(remainingRecords)) return;
+    records = remainingRecords;
+    render();
+  }
+
+  function updateCreditStatus(id, paid) {
+    const record = records.find(item => String(item.id) === String(id));
+    if (!record || record.status !== "Liqii") return;
+    const updatedRecords = records.map(item =>
+      String(item.id) === String(id) ? { ...item, creditPaid: paid } : item
+    );
+    if (!save(updatedRecords)) return;
+    records = updatedRecords;
+    render();
+  }
+
+  function clearAll() {
+    if (currentRole !== "owner") {
+      alert("Abbaan qabeenyaa qofatu galmee hunda haquu danda'a.");
+      return;
+    }
+    if (!confirm("Galmee hunda haquu barbaaddaa? Gocha kana deebisuu hin dandeessu.")) return;
+    if (!save([])) return;
+    records = [];
+    render();
+  }
+
+  function addCell(row, value) {
+    const cell = document.createElement("td");
+    cell.textContent = value == null ? "" : String(value);
+    row.appendChild(cell);
+    return cell;
+  }
+
+  function addCreditStatusCell(row, record) {
+    const cell = document.createElement("td");
+    if (record.status !== "Liqii") {
+      cell.textContent = "-";
+    } else {
+      const select = document.createElement("select");
+      select.setAttribute("aria-label", `Haala kaffaltii liqii: ${record.borrowerName || "Nama liqii fudhate"}`);
+      select.add(new Option("Hin kaffalamne", "unpaid"));
+      select.add(new Option("Kaffalameera", "paid"));
+      select.value = record.creditPaid === true ? "paid" : "unpaid";
+      select.addEventListener("change", () => {
+        updateCreditStatus(record.id, select.value === "paid");
+      });
+      cell.appendChild(select);
+    }
+    row.appendChild(cell);
+  }
+
+  function formatMoney(amount) {
+    return `${(Number(amount) || 0).toFixed(2)} ETB`;
+  }
+
+  function render() {
+    const recentTable = document.getElementById("worker-recent-table");
+    recentTable.replaceChildren();
+
+    records.slice(0, 10).forEach(record => {
+      const row = document.createElement("tr");
+      const date = record.timestamp ? new Date(record.timestamp) : null;
+      addCell(row, date && !Number.isNaN(date.getTime())
+        ? formatEthiopiaDate(date)
+        : record.dateTime || "");
+      addCell(row, record.itemType);
+      addCell(row, record.measurement);
+      addCell(row, formatMoney(record.price));
+      addCell(row, record.status);
+      addCell(row, record.borrowerName);
+      addCell(row, record.borrowerPhone);
+      addCreditStatusCell(row, record);
+      recentTable.appendChild(row);
+    });
+
+    if (!records.length) {
+      const row = document.createElement("tr");
+      const cell = addCell(row, "Galmeen ammaaf hin jiru.");
+      cell.colSpan = 8;
+      recentTable.appendChild(row);
+    }
+
+    const totals = { cash: 0, digital: 0, credit: 0, all: 0 };
+    const ownerTable = document.getElementById("owner-full-table");
+    ownerTable.replaceChildren();
+
+    records.forEach(record => {
+      const price = Number(record.price) || 0;
+      const status = record.status === "Kaffalameera" ? "Cash" : record.status;
+      totals.all += price;
+      if (status === "Cash") totals.cash += price;
+      else if (status === "Telebirr" || status === "Bank") totals.digital += price;
+      else if (status === "Liqii") totals.credit += price;
+
+      const row = document.createElement("tr");
+      const date = record.timestamp ? new Date(record.timestamp) : null;
+      addCell(row, date && !Number.isNaN(date.getTime())
+        ? formatEthiopiaDate(date)
+        : record.dateTime || "");
+      addCell(row, record.workerName);
+      addCell(row, record.itemType);
+      addCell(row, record.measurement);
+      addCell(row, formatMoney(price));
+      addCell(row, status);
+      addCell(row, record.borrowerName);
+      addCell(row, record.borrowerPhone);
+      addCreditStatusCell(row, record);
+      const actionCell = document.createElement("td");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "btn btn-danger";
+      button.textContent = "Haqi";
+      button.addEventListener("click", () => deleteRecord(record.id));
+      actionCell.appendChild(button);
+      row.appendChild(actionCell);
+      ownerTable.appendChild(row);
+    });
+
+    if (!records.length) {
+      const row = document.createElement("tr");
+      const cell = addCell(row, "Galmeen ammaaf hin jiru.");
+      cell.colSpan = 10;
+      ownerTable.appendChild(row);
+    }
+
+    document.getElementById("total-cash").textContent = formatMoney(totals.cash);
+    document.getElementById("total-digital").textContent = formatMoney(totals.digital);
+    document.getElementById("total-credit").textContent = formatMoney(totals.credit);
+    document.getElementById("total-all").textContent = formatMoney(totals.all);
+    if (currentRole === "owner") {
+      renderInventory();
+      renderOwnerBlockedWorkers();
+    }
+  }
+
+  function isTextEntryTarget(target) {
+    return target instanceof HTMLElement &&
+      (target.isContentEditable || target.matches("input, textarea, select"));
+  }
+
+  document.addEventListener("contextmenu", event => event.preventDefault());
+  document.addEventListener("copy", event => {
+    if (!isTextEntryTarget(event.target)) event.preventDefault();
+  });
+  document.addEventListener("cut", event => {
+    if (!isTextEntryTarget(event.target)) event.preventDefault();
+  });
+  document.addEventListener("keydown", event => {
+    const key = event.key.toLowerCase();
+    const modifier = event.ctrlKey || event.metaKey;
+    const blockedShortcut = (modifier && ["u", "s", "p"].includes(key)) ||
+      (modifier && event.shiftKey && ["i", "j", "c"].includes(key)) ||
+      event.key === "F12";
+
+    if (blockedShortcut) {
+      event.preventDefault();
+      return;
+    }
+    if (modifier && ["a", "c", "x"].includes(key) && !isTextEntryTarget(event.target)) {
+      event.preventDefault();
+    }
+  });
+
+  const installAppButton = document.getElementById("install-app-button");
+  let deferredInstallPrompt = null;
+
+  window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    installAppButton.classList.remove("hidden");
+  });
+
+  installAppButton.addEventListener("click", async () => {
+    if (!deferredInstallPrompt) return;
+    await deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    installAppButton.classList.add("hidden");
+  });
+
+  window.addEventListener("appinstalled", () => {
+    deferredInstallPrompt = null;
+    installAppButton.classList.add("hidden");
+  });
+
+  if ("serviceWorker" in navigator &&
+      (location.protocol === "https:" || location.hostname === "localhost")) {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(error => console.error("Service worker registration failed:", error));
+  }
+
+  toggleCreditFields();
+  updateLoginFields();
+  initializeUnifiedAdminSystem();
+  window.addEventListener("beforeunload", () => updatePresence(false));
+  window.setInterval(() => {
+    if (currentRole === "admin") {
+      renderStoreCodes();
+      renderStoreAccounts();
+    } else if ((currentRole === "owner" || currentRole === "worker") &&
+               !isStoreActive(currentStoreCode)) {
+      alert("Suuqii kana Super Admin Block godheera. App irraa baafamta.");
+      logout();
+    }
+  }, 30000);
+  window.addEventListener("beforeunload", () => updatePresence(false));
+  window.setInterval(() => {
+    if (currentRole === "admin") {
+      renderStoreCodes();
+      renderStoreAccounts();
+    }
+  }, 30000);
+</script>
+</body>
+</html>
